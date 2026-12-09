@@ -42,40 +42,42 @@
                <VBox spacing="6.0">
                   <Label styleClass="field-label" text="Firstname" />
                   <HBox alignment="CENTER_LEFT" styleClass="input-container">
-                     <TextField promptText="Enter Firstname" styleClass="custom-input" HBox.hgrow="ALWAYS" />
+                     <TextField fx:id="firstNameField" promptText="Enter Firstname" styleClass="custom-input" HBox.hgrow="ALWAYS" />
                   </HBox>
                </VBox>
 
                <VBox spacing="6.0">
                   <Label styleClass="field-label" text="Lastname" />
                   <HBox alignment="CENTER_LEFT" styleClass="input-container">
-                     <TextField promptText="Enter Lastname" styleClass="custom-input" HBox.hgrow="ALWAYS" />
+                     <TextField fx:id="lastNameField" promptText="Enter Lastname" styleClass="custom-input" HBox.hgrow="ALWAYS" />
                   </HBox>
                </VBox>
 
                <VBox spacing="6.0">
                   <Label styleClass="field-label" text="Username" />
                   <HBox alignment="CENTER_LEFT" styleClass="input-container">
-                     <TextField promptText="Enter Username" styleClass="custom-input" HBox.hgrow="ALWAYS" />
+                     <TextField fx:id="registerUsernameField" promptText="Enter Username" styleClass="custom-input" HBox.hgrow="ALWAYS" />
                   </HBox>
                </VBox>
 
                <VBox spacing="6.0">
                   <Label styleClass="field-label" text="Password" />
                   <HBox alignment="CENTER_LEFT" styleClass="input-container">
-                     <PasswordField promptText="Enter Password" styleClass="custom-input" HBox.hgrow="ALWAYS" />
+                     <PasswordField fx:id="registerPasswordField" promptText="Enter Password" styleClass="custom-input" HBox.hgrow="ALWAYS" />
                   </HBox>
                </VBox>
 
                <VBox spacing="6.0">
                   <Label styleClass="field-label" text="Confirm Password" />
                   <HBox alignment="CENTER_LEFT" styleClass="input-container">
-                     <PasswordField promptText="Enter Confirm Password" styleClass="custom-input" HBox.hgrow="ALWAYS" />
+                     <PasswordField fx:id="confirmPasswordField" promptText="Enter Confirm Password" styleClass="custom-input" HBox.hgrow="ALWAYS" />
                   </HBox>
                </VBox>
 
+               <Label fx:id="registerMessageLabel" prefHeight="18.0" styleClass="footer-text" />
+
                <StackPane maxWidth="Infinity">
-                  <Button maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="registerBtn" text="Register">
+                  <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#registerButtonOnAction" prefHeight="44.0" styleClass="registerBtn" text="Register">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>

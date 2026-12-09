@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="572.0" prefWidth="823.0" stylesheets="@loginstyles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group9.project1.LoginController">
+<BorderPane prefHeight="572.0" prefWidth="823.0" stylesheets="@loginstyles.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group9.project1.LoginController">
 
    <!-- LEFT SIDE IMAGE - PRESERVED -->
    <left>
@@ -43,6 +43,7 @@
                <padding>
                   <Insets bottom="5.0" top="5.0" />
                </padding>
+               <Label fx:id="loginMessageLabel" prefHeight="18.0" prefWidth="151.0" textFill="#e11010" />
 
                <!-- HEADER ICON -->
                <ImageView fitHeight="48.0" fitWidth="55.0" preserveRatio="true">
@@ -84,7 +85,7 @@
 
                <!-- LOGIN BUTTON -->
                <StackPane maxWidth="Infinity">
-                  <Button fx:id="loginButton" maxWidth="Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="loginBtn" text="Login">
+                  <Button fx:id="loginButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#loginButtonOnAction" prefHeight="44.0" styleClass="loginBtn" text="Login">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>
