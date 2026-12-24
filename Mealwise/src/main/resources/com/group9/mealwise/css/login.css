@@ -1,0 +1,289 @@
+
+/* =========================================
+   MEALWISE LOGIN SCREEN
+   ========================================= */
+
+.auth-root {
+    -fx-background-color: #FFFFFF;
+    -fx-font-family: "Montserrat";
+}
+
+/* LEFT BRANDING PANEL */
+.brand-panel {
+    -fx-background-color: #214B36;
+    -fx-pref-width: 728px;
+    -fx-min-width: 520px;
+}
+
+/* BRAND LOGO */
+.brand-icon-box {
+    -fx-background-color: #D9EBAA;
+    -fx-background-radius: 12px;
+    -fx-min-width: 43px;
+    -fx-min-height: 43px;
+    -fx-max-width: 43px;
+    -fx-max-height: 43px;
+}
+
+.brand-icon {
+    -fx-text-fill: #214B36;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.brand-name {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.brand-caption {
+    -fx-text-fill: #D0DDCF;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+}
+
+.group-badge {
+    -fx-background-color: #376449;
+    -fx-background-radius: 25px;
+    -fx-text-fill: #F0F5E9;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 11px 27px 11px 27px;
+}
+
+/* BRAND MESSAGE */
+.brand-eyebrow {
+    -fx-text-fill: #D9EBAA;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.brand-heading {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 56px;
+    -fx-font-weight: bold;
+    -fx-line-spacing: 3px;
+}
+
+.brand-description {
+    -fx-text-fill: #D5E0D8;
+    -fx-font-size: 17px;
+    -fx-line-spacing: 4px;
+}
+
+/* FOOD ILLUSTRATION */
+.food-art-area {
+    -fx-background-color: transparent;
+}
+
+/* BRAND FOOTER */
+.brand-footer {
+    -fx-background-color: transparent;
+}
+
+.footer-line {
+    -fx-background-color: #52735E;
+    -fx-pref-height: 1px;
+    -fx-max-height: 1px;
+}
+
+.footer-text {
+    -fx-text-fill: #D0DDD3;
+    -fx-font-size: 12px;
+}
+
+/* RIGHT FORM PANEL */
+.form-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 40px;
+}
+
+.auth-form {
+    -fx-background-color: transparent;
+    -fx-max-width: 430px;
+}
+
+/* FORM INTRODUCTION */
+.form-intro {
+    -fx-background-color: transparent;
+}
+
+.form-brand-badge {
+    -fx-background-color: #EAF1E5;
+    -fx-background-radius: 20px;
+    -fx-text-fill: #42674C;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 12px 6px 12px;
+}
+
+.form-heading {
+    -fx-text-fill: #1D3429;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.form-description {
+    -fx-text-fill: #75877A;
+    -fx-font-size: 14px;
+}
+
+/* FIELD LABELS */
+.field-label {
+    -fx-text-fill: #20372B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* TEXT INPUTS */
+.auth-input,
+.password-input {
+    -fx-background-color: #FCFDFB;
+    -fx-border-color: #DCE5D8;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 0px 13px 0px 13px;
+    -fx-font-size: 13px;
+    -fx-text-fill: #263B2F;
+    -fx-prompt-text-fill: #91A091;
+    -fx-pref-height: 46px;
+}
+
+.auth-input:focused,
+.password-input:focused {
+    -fx-border-color: #789B76;
+    -fx-border-width: 1.3px;
+    -fx-background-color: #FFFFFF;
+}
+
+/* PASSWORD FIELD */
+.password-input-container {
+    -fx-background-color: #FCFDFB;
+    -fx-border-color: #DCE5D8;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-pref-height: 46px;
+}
+
+.password-input-container:focused-within {
+    -fx-border-color: #789B76;
+}
+
+.password-input {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+}
+
+.password-toggle-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #718675;
+    -fx-font-size: 17px;
+    -fx-cursor: hand;
+    -fx-padding: 0px 13px 0px 8px;
+}
+
+.password-toggle-button:hover {
+    -fx-text-fill: #214B36;
+}
+
+/* REMEMBER ME AND FORGOT PASSWORD */
+.login-options {
+    -fx-padding: 10px 0px 22px 0px;
+}
+
+.remember-checkbox {
+    -fx-text-fill: #75877A;
+    -fx-font-size: 12px;
+}
+
+.remember-checkbox .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DCE5D8;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-pref-width: 15px;
+    -fx-pref-height: 15px;
+}
+
+.remember-checkbox:selected .mark {
+    -fx-background-color: #214B36;
+}
+
+.forgot-link {
+    -fx-text-fill: #214B36;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0px;
+}
+
+.forgot-link:hover {
+    -fx-underline: true;
+}
+
+/* PRIMARY BUTTON */
+.primary-auth-button {
+    -fx-background-color: #214B36;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-pref-height: 44px;
+}
+
+.primary-auth-button:hover {
+    -fx-background-color: #2B6045;
+}
+
+.primary-auth-button:pressed {
+    -fx-background-color: #193B2B;
+}
+
+.primary-auth-button:disabled {
+    -fx-opacity: 0.75;
+    -fx-cursor: wait;
+}
+
+.button-progress {
+    -fx-progress-color: #FFFFFF;
+}
+
+/* FORM FEEDBACK */
+.form-message {
+    -fx-font-size: 12px;
+    -fx-padding: 5px 0px 10px 0px;
+    -fx-text-fill: #B83A35;
+}
+
+/* NAVIGATION */
+.auth-switch {
+    -fx-padding: 28px 0px 0px 0px;
+}
+
+.switch-text {
+    -fx-text-fill: #214B36;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.switch-link {
+    -fx-text-fill: #214B36;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0px;
+}
+
+.switch-link:hover {
+    -fx-underline: true;
+}
+
+.prototype-note {
+    -fx-text-fill: #89978B;
+    -fx-font-size: 10px;
+}

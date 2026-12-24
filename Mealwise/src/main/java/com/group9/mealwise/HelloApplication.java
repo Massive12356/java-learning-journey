@@ -1,3 +1,4 @@
+
 package com.group9.mealwise;
 
 import javafx.application.Application;
@@ -6,19 +7,31 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import com.group9.mealwise.utils.DatabaseConfig;
-import com.group9.mealwise.repositories.DatabaseTest;
 
 public class HelloApplication extends Application {
+
     @Override
     public void start(Stage stage) throws IOException {
-        DatabaseConfig.testConnection();
-        DatabaseTest.testDatabase();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/com/group9/mealwise/fxml/hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Mealwise");
+        FXMLLoader loader = new FXMLLoader(
+                HelloApplication.class.getResource(
+                        "/com/group9/mealwise/fxml/login-view.fxml"
+                )
+        );
+
+        Scene scene = new Scene(loader.load(), 1200, 750);
+
+        stage.setTitle("Mealwise - Your Smart Meal Planner");
         stage.setScene(scene);
+
+        stage.setMinWidth(900);
+        stage.setMinHeight(600);
+
+        stage.setMaximized(true);
         stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
     }
 }

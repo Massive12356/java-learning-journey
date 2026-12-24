@@ -1,0 +1,178 @@
+
+/* =========================================
+   MEALWISE REGISTRATION SCREEN
+   Reuse the shared login design system
+   ========================================= */
+
+@import "login.css";
+
+/* REGISTRATION FORM */
+.auth-form {
+    -fx-background-color: transparent;
+    -fx-max-width: 430px;
+}
+
+/* Registration heading */
+.form-heading {
+    -fx-text-fill: #1D3429;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+/* Registration form spacing */
+.form-intro {
+    -fx-background-color: transparent;
+}
+
+.field-label {
+    -fx-text-fill: #20372B;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* All registration inputs */
+.auth-input,
+.password-input {
+    -fx-background-color: #FCFDFB;
+    -fx-border-color: #DCE5D8;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 0px 13px 0px 13px;
+    -fx-font-size: 13px;
+    -fx-text-fill: #263B2F;
+    -fx-prompt-text-fill: #91A091;
+    -fx-pref-height: 46px;
+}
+
+.auth-input:focused,
+.password-input:focused {
+    -fx-border-color: #789B76;
+    -fx-border-width: 1.3px;
+    -fx-background-color: #FFFFFF;
+}
+
+/* Password visibility control */
+.password-input-container {
+    -fx-background-color: #FCFDFB;
+    -fx-border-color: #DCE5D8;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-pref-height: 46px;
+}
+
+.password-input {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+}
+
+.password-toggle-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #718675;
+    -fx-font-size: 17px;
+    -fx-cursor: hand;
+    -fx-padding: 0px 13px 0px 8px;
+}
+
+.password-toggle-button:hover {
+    -fx-text-fill: #214B36;
+}
+
+/* Registration button */
+.primary-auth-button {
+    -fx-background-color: #214B36;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-pref-height: 44px;
+}
+
+.primary-auth-button:hover {
+    -fx-background-color: #2B6045;
+}
+
+.primary-auth-button:pressed {
+    -fx-background-color: #193B2B;
+}
+
+.primary-auth-button:disabled {
+    -fx-opacity: 0.75;
+    -fx-cursor: wait;
+}
+
+/* Feedback and loading */
+.form-message {
+    -fx-font-size: 12px;
+    -fx-padding: 4px 0px 8px 0px;
+    -fx-text-fill: #B83A35;
+}
+
+.button-progress {
+    -fx-progress-color: #FFFFFF;
+}
+
+/* Login navigation */
+.auth-switch {
+    -fx-padding: 28px 0px 0px 0px;
+}
+
+.switch-text {
+    -fx-text-fill: #214B36;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.switch-link {
+    -fx-text-fill: #214B36;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0px;
+}
+
+.switch-link:hover {
+    -fx-underline: true;
+}
+
+/* Registration success modal */
+.success-dialog-root {
+    -fx-background-color: transparent;
+    -fx-padding: 20px;
+}
+
+.success-dialog {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 20px;
+    -fx-border-color: #E4EBDD;
+    -fx-border-radius: 20px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(28, 62, 42, 0.18), 28, 0, 0, 10);
+    -fx-max-width: 400px;
+    -fx-min-width: 360px;
+}
+
+.success-icon {
+    -fx-alignment: center;
+    -fx-background-color: #EAF3DF;
+    -fx-background-radius: 50px;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-min-height: 60px;
+    -fx-min-width: 60px;
+    -fx-text-fill: #214B36;
+}
+
+.success-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1D3429;
+}
+
+.success-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #718675;
+}

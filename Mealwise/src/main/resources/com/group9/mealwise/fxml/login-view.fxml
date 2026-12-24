@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.group9.mealwise.controllers.LoginController"
+            prefWidth="1200"
+            prefHeight="750"
+            minWidth="900"
+            minHeight="600"
+            stylesheets="@../css/login.css"
+            styleClass="auth-root">
+
+    <HBox AnchorPane.topAnchor="0"
+          AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0"
+          spacing="0">
+
+        <!-- LEFT BRANDING PANEL -->
+        <VBox prefWidth="600"
+              minWidth="400"
+              styleClass="brand-panel">
+
+            <padding>
+                <Insets top="30" right="35" bottom="18" left="35"/>
+            </padding>
+
+            <!-- BRAND HEADER -->
+            <HBox alignment="CENTER_LEFT"
+                  spacing="10">
+
+                <StackPane prefWidth="43"
+                           prefHeight="43"
+                           styleClass="brand-icon-box">
+                    <Label text="♧"
+                           styleClass="brand-icon"/>
+                </StackPane>
+
+                <VBox spacing="0">
+                    <Label text="mealwise."
+                           styleClass="brand-name"/>
+                    <Label text="STUDENT MEAL PLANNER"
+                           styleClass="brand-caption"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="BCS 403 · GROUP 9"
+                       styleClass="group-badge"/>
+            </HBox>
+
+            <Region minHeight="65"
+                    VBox.vgrow="ALWAYS"/>
+
+            <!-- BRAND MESSAGE -->
+            <VBox spacing="12">
+                <Label text="MADE FOR STUDENT LIFE"
+                       styleClass="brand-eyebrow"/>
+
+                <Label text="Good food.&#10;Better study days."
+                       wrapText="true"
+                       styleClass="brand-heading"/>
+
+                <Label text="A simple meal planner that considers your routine&#10;and the weather around you."
+                       wrapText="true"
+                       styleClass="brand-description"/>
+            </VBox>
+
+            <Region minHeight="20"
+                    VBox.vgrow="ALWAYS"/>
+
+            <!-- FOOD ILLUSTRATION -->
+            <StackPane alignment="CENTER"
+                       prefHeight="300"
+                       maxHeight="300"
+                       styleClass="food-art-area">
+
+                <ImageView fx:id="foodIllustration"
+                           fitWidth="360"
+                           fitHeight="300"
+                           preserveRatio="true"
+                           smooth="true">
+                    <image>
+                        <Image url="@../images/food/mealwise-food-illustration.png"/>
+                    </image>
+                </ImageView>
+            </StackPane>
+
+            <Region minHeight="15"/>
+
+            <!-- BRAND FOOTER -->
+            <VBox spacing="12"
+                  styleClass="brand-footer">
+
+                <Region prefHeight="1"
+                        styleClass="footer-line"/>
+
+                <Label text="Plan your week · Check the weather · Log your meals"
+                       styleClass="footer-text"/>
+            </VBox>
+
+        </VBox>
+
+        <!-- RIGHT LOGIN PANEL -->
+        <StackPane HBox.hgrow="ALWAYS"
+                   styleClass="form-panel">
+
+            <VBox maxWidth="400"
+                  spacing="0"
+                  styleClass="auth-form">
+
+                <!-- FORM INTRODUCTION -->
+                <VBox spacing="12"
+                      styleClass="form-intro">
+
+                    <Label text="mealwise."
+                           styleClass="form-brand-badge"/>
+
+                    <Label text="Welcome back."
+                           styleClass="form-heading"/>
+
+                    <Label text="Sign in to view your meal plan and suggestions."
+                           wrapText="true"
+                           styleClass="form-description"/>
+
+                </VBox>
+
+                <Region prefHeight="25"/>
+
+                <!-- EMAIL FIELD -->
+                <VBox spacing="9">
+                    <Label text="Email address"
+                           styleClass="field-label"/>
+
+                    <TextField fx:id="emailField"
+                               promptText="student@example.com"
+                               styleClass="auth-input"
+                               prefHeight="46"
+                               maxWidth="Infinity"/>
+                </VBox>
+
+                <Region prefHeight="12"/>
+
+                <!-- PASSWORD FIELD -->
+                <VBox spacing="9">
+                    <Label text="Password"
+                           styleClass="field-label"/>
+
+                    <HBox alignment="CENTER"
+                          styleClass="password-input-container">
+
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <PasswordField fx:id="passwordField"
+                                           promptText="Enter your password"
+                                           styleClass="password-input"/>
+
+                            <TextField fx:id="visiblePasswordField"
+                                       promptText="Enter your password"
+                                       visible="false"
+                                       managed="false"
+                                       styleClass="password-input"/>
+                        </StackPane>
+
+                        <Button fx:id="togglePasswordButton"
+                                text="◉"
+                                focusTraversable="false"
+                                styleClass="password-toggle-button"/>
+                    </HBox>
+                </VBox>
+
+                <!-- REMEMBER / FORGOT PASSWORD -->
+                <HBox alignment="CENTER_LEFT"
+                      styleClass="login-options">
+
+                    <CheckBox fx:id="rememberMeCheckBox"
+                              text="Remember me"
+                              styleClass="remember-checkbox"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Hyperlink text="Forgot password?"
+                               styleClass="forgot-link"/>
+                </HBox>
+
+                <!-- FEEDBACK MESSAGE -->
+                <Label fx:id="messageLabel"
+                       wrapText="true"
+                       managed="false"
+                       visible="false"
+                       styleClass="form-message"/>
+
+                <!-- LOGIN BUTTON -->
+                <Button fx:id="loginButton"
+                        text="Sign in  ›"
+                        onAction="#handleLogin"
+                        maxWidth="Infinity"
+                        prefHeight="44"
+                        styleClass="primary-auth-button">
+
+                    <graphic>
+                        <ProgressIndicator fx:id="loginProgress"
+                                           prefWidth="17"
+                                           prefHeight="17"
+                                           maxWidth="17"
+                                           maxHeight="17"
+                                           visible="false"
+                                           managed="false"
+                                           styleClass="button-progress"/>
+                    </graphic>
+
+                </Button>
+
+                <!-- REGISTRATION NAVIGATION -->
+                <HBox alignment="CENTER"
+                      spacing="4"
+                      styleClass="auth-switch">
+
+                    <Label text="New to Mealwise?"
+                           styleClass="switch-text"/>
+
+                    <Hyperlink text="Create an account"
+                               onAction="#openRegister"
+                               styleClass="switch-link"/>
+                </HBox>
+
+                <Region prefHeight="20"/>
+
+                <!-- BOTTOM NOTE -->
+                <Label text="Design prototype · Sample data only"
+                       styleClass="prototype-note"/>
+
+            </VBox>
+
+        </StackPane>
+
+    </HBox>
+
+</AnchorPane>
