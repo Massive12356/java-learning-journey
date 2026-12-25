@@ -52,6 +52,7 @@
                 <Button text="Weekly planner"
                         maxWidth="Infinity"
                         alignment="CENTER_LEFT"
+                        onAction="#openWeeklyPlanner"
                         styleClass="navigation-item">
                     <graphic>
                         <Label text="&#xE787;" styleClass="nav-icon"/>
@@ -72,6 +73,7 @@
                 <Button text="Weather suggestions"
                         maxWidth="Infinity"
                         alignment="CENTER_LEFT"
+                        onAction="#openWeatherSuggestions"
                         styleClass="navigation-item">
                     <graphic>
                         <Label text="&#xE706;" styleClass="nav-icon"/>
@@ -81,6 +83,7 @@
                 <Button text="Meal history"
                         maxWidth="Infinity"
                         alignment="CENTER_LEFT"
+                        onAction="#openMealHistory"
                         styleClass="navigation-item">
                     <graphic>
                         <Label text="&#xE81C;" styleClass="nav-icon"/>
@@ -217,7 +220,7 @@
                                     <Label text="It's sunny in Accra today. Try a fresh, simple meal and keep water close between lectures."
                                            wrapText="true"
                                            styleClass="suggestion-description"/>
-                                    <Button text="View meal ideas  ›" styleClass="suggestion-button"/>
+                                    <Button text="View meal ideas  ›" onAction="#openWeatherSuggestions" styleClass="suggestion-button"/>
                                 </VBox>
 
                                 <StackPane styleClass="suggestion-image-area" minWidth="0">
@@ -342,7 +345,7 @@
                                        styleClass="meal-section-description"/>
                             </VBox>
                             <Region HBox.hgrow="ALWAYS"/>
-                            <Button text="View weekly plan  ›" styleClass="weekly-plan-link"/>
+                            <Button text="View weekly plan  ›" onAction="#openWeeklyPlanner" styleClass="weekly-plan-link"/>
                         </HBox>
 
                         <GridPane hgap="14" maxWidth="Infinity" styleClass="meal-grid">

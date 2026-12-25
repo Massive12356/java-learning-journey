@@ -1,8 +1,6 @@
 package com.group9.mealwise.controllers;
 
-import com.group9.mealwise.models.User;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -10,31 +8,16 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.image.ImageView;
-import javafx.stage.Stage;
 import javafx.util.StringConverter;
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Locale;
 
-public class LogMealController {
+public class LogMealController extends WorkspaceController {
 
-    private User currentUser;
     private String selectedMealType = "Lunch";
-
-    @FXML
-    private Label studentNameLabel;
-
-    @FXML
-    private Label studentAvatarLabel;
-
-    @FXML
-    private Button locationButton;
-
-    @FXML
-    private Button signOutButton;
 
     @FXML
     private DatePicker mealDatePicker;
@@ -105,45 +88,10 @@ public class LogMealController {
         hideMessage();
     }
 
-    public void setUser(User user) {
-        if (user == null) {
-            throw new IllegalArgumentException("Authenticated user cannot be null.");
-        }
-        this.currentUser = user;
-        initializePage();
-    }
-
-    private void initializePage() {
-        String fullName = currentUser.getFullName();
-        if (fullName == null || fullName.isBlank()) {
-            fullName = "Student";
-        }
-        fullName = fullName.trim();
-        String[] names = fullName.split("\\s+");
-
-        if (studentNameLabel != null) {
-            studentNameLabel.setText(fullName);
-        }
-
-        if (studentAvatarLabel != null) {
-            String initials = names[0].substring(0, 1).toUpperCase();
-            if (names.length > 1) {
-                initials += names[names.length - 1].substring(0, 1).toUpperCase();
-            }
-            studentAvatarLabel.setText(initials);
-        }
-
-        String city = currentUser.getCity();
-        if (city == null || city.isBlank()) {
-            city = "Accra";
-        }
-        city = city.trim();
-
-        if (locationButton != null) {
-            locationButton.setText(city + ", Ghana");
-        }
+    @Override
+    protected void onUserReady() {
         if (cityField != null) {
-            cityField.setText(city + ", Ghana");
+            cityField.setText(cityName() + ", Ghana");
         }
     }
 
@@ -183,28 +131,7 @@ public class LogMealController {
 
     @FXML
     private void handleCancel() {
-        openDashboard();
-    }
-
-    @FXML
-    private void openDashboard() {
-        try {
-            Stage stage = (Stage) signOutButton.getScene().getWindow();
-            SceneNavigator.openDashboard(stage, currentUser);
-        } catch (IOException exception) {
-            exception.printStackTrace();
-            showMessage("Unable to return to the dashboard.", false);
-        }
-    }
-
-    @FXML
-    private void handleSignOut() {
-        try {
-            Stage stage = (Stage) signOutButton.getScene().getWindow();
-            SceneNavigator.openLogin(stage);
-        } catch (IOException exception) {
-            exception.printStackTrace();
-        }
+        openWeeklyPlanner();
     }
 
     private void selectMealType(String mealType) {

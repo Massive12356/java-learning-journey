@@ -1,0 +1,235 @@
+.page-toolbar,
+.table-panel,
+.condition-card,
+.history-toolbar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E1E7DB;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+}
+
+.page-toolbar,
+.history-toolbar {
+    -fx-padding: 14 16 14 16;
+}
+
+.week-range {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.week-meta,
+.table-subtitle,
+.table-footer-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #718275;
+}
+
+.icon-nav-button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DCE4D8;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-pref-width: 36;
+    -fx-pref-height: 36;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+    -fx-font-family: "Segoe MDL2 Assets";
+    -fx-text-fill: #1F4A36;
+    -fx-cursor: hand;
+}
+
+.soft-tag {
+    -fx-background-color: #EAF1E3;
+    -fx-background-radius: 20;
+    -fx-padding: 6 11 6 11;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #466B4D;
+}
+
+.today-button,
+.search-button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DCE4D8;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #254B38;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-pref-height: 36;
+    -fx-padding: 0 14 0 14;
+    -fx-cursor: hand;
+}
+
+.table-panel {
+    -fx-padding: 0;
+}
+
+.table-header-block {
+    -fx-padding: 18 20 14 20;
+}
+
+.table-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.schedule-head,
+.history-head {
+    -fx-background-color: #F4F6F0;
+    -fx-padding: 12 16 12 16;
+}
+
+.schedule-head-label,
+.history-head-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #778B7C;
+}
+
+.schedule-row,
+.history-row {
+    -fx-padding: 13 16 13 16;
+    -fx-border-color: transparent transparent #E9ECE5 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.schedule-row.today-row {
+    -fx-background-color: #F6FAEF;
+}
+
+.day-name,
+.meal-cell-text,
+.history-cell {
+    -fx-font-size: 13px;
+    -fx-text-fill: #344E3E;
+}
+
+.day-name {
+    -fx-font-weight: bold;
+}
+
+.day-date,
+.weather-condition,
+.unplanned-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #86958B;
+}
+
+.weather-temp {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #344E3E;
+}
+
+.weather-icon-sun,
+.weather-icon-cloud,
+.weather-icon-rain,
+.meal-dot,
+.history-search-icon {
+    -fx-font-family: "Segoe MDL2 Assets";
+}
+
+.weather-icon-sun {
+    -fx-text-fill: #B78932;
+    -fx-font-size: 14px;
+}
+
+.weather-icon-cloud,
+.weather-icon-rain {
+    -fx-text-fill: #6C8B98;
+    -fx-font-size: 14px;
+}
+
+.meal-dot {
+    -fx-font-size: 8px;
+}
+
+.dot-breakfast { -fx-text-fill: #7BA05B; }
+.dot-lunch { -fx-text-fill: #D4A017; }
+.dot-dinner { -fx-text-fill: #6C8B98; }
+
+.edit-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1F4A36;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-cursor: hand;
+}
+
+.table-footer-bar {
+    -fx-padding: 12 20 14 20;
+}
+
+.condition-card {
+    -fx-padding: 18 20 18 20;
+    -fx-min-height: 148;
+}
+
+.condition-card.active-condition {
+    -fx-background-color: #E7F0DF;
+    -fx-border-color: #D3E0C6;
+}
+
+.condition-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.condition-copy {
+    -fx-font-size: 13px;
+    -fx-text-fill: #5F7264;
+}
+
+.blue-tag {
+    -fx-background-color: #E9EEF8;
+    -fx-background-radius: 20;
+    -fx-padding: 6 11 6 11;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4C6A9A;
+}
+
+.rain-icon-circle {
+    -fx-background-color: #EAF1F6;
+    -fx-background-radius: 50;
+    -fx-pref-width: 64;
+    -fx-pref-height: 64;
+    -fx-min-width: 64;
+    -fx-min-height: 64;
+}
+
+.rain-icon {
+    -fx-font-family: "Segoe MDL2 Assets";
+    -fx-font-size: 26px;
+    -fx-text-fill: #7795A3;
+}
+
+.add-plan-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1F4A36;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-cursor: hand;
+}
+
+.logged-badge {
+    -fx-background-color: #EAF1E3;
+    -fx-background-radius: 20;
+    -fx-padding: 5 10 5 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #426C4D;
+}
+
+.history-search-icon {
+    -fx-font-size: 12px;
+    -fx-text-fill: #254B38;
+}

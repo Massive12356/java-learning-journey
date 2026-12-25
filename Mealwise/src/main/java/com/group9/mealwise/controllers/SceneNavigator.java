@@ -14,27 +14,23 @@ final class SceneNavigator {
     }
 
     static void openDashboard(Stage stage, User user) throws IOException {
-        FXMLLoader loader = new FXMLLoader(
-                SceneNavigator.class.getResource(
-                        "/com/group9/mealwise/fxml/dashboard-view.fxml"
-                )
-        );
-        Parent root = loader.load();
-        DashboardController controller = loader.getController();
-        controller.setUser(user);
-        switchScene(stage, root, "Mealwise | Dashboard");
+        openWorkspace(stage, user, "/com/group9/mealwise/fxml/dashboard-view.fxml", "Mealwise | Dashboard");
+    }
+
+    static void openWeeklyPlanner(Stage stage, User user) throws IOException {
+        openWorkspace(stage, user, "/com/group9/mealwise/fxml/weekly-planner-view.fxml", "Mealwise | Weekly planner");
     }
 
     static void openLogMeal(Stage stage, User user) throws IOException {
-        FXMLLoader loader = new FXMLLoader(
-                SceneNavigator.class.getResource(
-                        "/com/group9/mealwise/fxml/log-meal-view.fxml"
-                )
-        );
-        Parent root = loader.load();
-        LogMealController controller = loader.getController();
-        controller.setUser(user);
-        switchScene(stage, root, "Mealwise | Log a meal");
+        openWorkspace(stage, user, "/com/group9/mealwise/fxml/log-meal-view.fxml", "Mealwise | Log a meal");
+    }
+
+    static void openWeatherSuggestions(Stage stage, User user) throws IOException {
+        openWorkspace(stage, user, "/com/group9/mealwise/fxml/weather-suggestions-view.fxml", "Mealwise | Weather suggestions");
+    }
+
+    static void openMealHistory(Stage stage, User user) throws IOException {
+        openWorkspace(stage, user, "/com/group9/mealwise/fxml/meal-history-view.fxml", "Mealwise | Meal history");
     }
 
     static void openLogin(Stage stage) throws IOException {
@@ -63,5 +59,13 @@ final class SceneNavigator {
         stage.setScene(scene);
         stage.setTitle(title);
         stage.setMaximized(maximized);
+    }
+
+    private static void openWorkspace(Stage stage, User user, String fxml, String title) throws IOException {
+        FXMLLoader loader = new FXMLLoader(SceneNavigator.class.getResource(fxml));
+        Parent root = loader.load();
+        WorkspaceController controller = loader.getController();
+        controller.setUser(user);
+        switchScene(stage, root, title);
     }
 }
