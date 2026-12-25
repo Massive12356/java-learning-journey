@@ -8,6 +8,10 @@ import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Base64;
 
+/**
+ * Hashes passwords with PBKDF2 before they are stored.
+ * Login hashes the typed password again and compares the two hashes.
+ */
 public class PasswordUtil {
 
     private static final int ITERATIONS = 600_000;

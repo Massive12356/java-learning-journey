@@ -8,6 +8,10 @@ import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+/**
+ * Talks to the users table with JDBC.
+ * PreparedStatement is used so values are not joined into the SQL string.
+ */
 public class UserRepository {
 
     // Register a new user

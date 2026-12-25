@@ -1,14 +1,20 @@
-
 package com.group9.mealwise.models;
 
 import java.time.LocalDateTime;
 
+/**
+ * Model class for one student account.
+ * This matches the users table in MySQL.
+ *
+ * The city field is important for Group 9 because weather
+ * will later be fetched for the student's selected city.
+ */
 public class User {
 
     private int userId;
     private String fullName;
     private String email;
-    private String passwordHash;
+    private String passwordHash; // Never store the plain password
     private String city;
     private LocalDateTime createdAt;
 

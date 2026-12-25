@@ -6,6 +6,9 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.SVGPath?>
 
+<!--
+    Log a meal page. onAction="#handleSaveMeal" calls that method in LogMealController.
+-->
 <BorderPane
         xmlns="http://javafx.com/javafx/21"
         xmlns:fx="http://javafx.com/fxml/1"
@@ -96,7 +99,7 @@
                     <Button fx:id="locationButton" text="Accra, Ghana" styleClass="location-button">
                         <graphic><Label text="&#xE707;" styleClass="topbar-icon"/></graphic>
                     </Button>
-                    <Button text="&#xE72C;" styleClass="refresh-button"/>
+                    <Button fx:id="refreshButton" text="&#xE72C;" onAction="#handleRefresh" styleClass="refresh-button"/>
                 </HBox>
             </top>
 
@@ -108,11 +111,11 @@
                         <HBox alignment="CENTER_LEFT" spacing="16">
                             <VBox spacing="6" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                                 <Label text="MEAL PLANNING" styleClass="section-eyebrow"/>
-                                <Label text="Log a meal." styleClass="welcome-heading"/>
-                                <Label text="Add a meal to your plan or record one you have already eaten."
+                                <Label fx:id="logMealHeadingLabel" text="Log a meal." styleClass="welcome-heading"/>
+                                <Label fx:id="logMealDescriptionLabel" text="Add a meal to your plan or record one you have already eaten."
                                        wrapText="true" styleClass="welcome-description"/>
                             </VBox>
-                            <Button text="Back to planner" onAction="#openWeeklyPlanner" styleClass="back-button">
+                            <Button fx:id="backButton" text="Back to planner" onAction="#handleCancel" styleClass="back-button">
                                 <graphic><Label text="&#xE72B;" styleClass="back-icon"/></graphic>
                             </Button>
                         </HBox>
@@ -165,7 +168,7 @@
 
                                 <VBox spacing="6">
                                     <Label text="Meal name" styleClass="field-label"/>
-                                    <TextField fx:id="mealNameField" promptText="e.g. Jollof rice and salad"
+                                    <TextField fx:id="mealNameField" promptText="Enter a meal name"
                                                styleClass="form-input"/>
                                 </VBox>
 
@@ -190,14 +193,35 @@
                                               prefRowCount="3" wrapText="true" styleClass="form-textarea"/>
                                 </VBox>
 
+                                <!-- Optional meal photo. The file is copied to the Mealwise folder, then the path is saved in MySQL. -->
+                                <VBox spacing="8">
+                                    <Label text="Meal photo (optional)" styleClass="field-label"/>
+                                    <HBox spacing="10" alignment="CENTER_LEFT">
+                                        <Button fx:id="choosePhotoButton" text="Choose photo" onAction="#chooseMealPhoto" styleClass="choose-photo-button"/>
+                                        <Label fx:id="photoFileLabel" text="No photo selected" styleClass="photo-file-label"/>
+                                    </HBox>
+                                    <ImageView fx:id="mealPhotoPreview" fitWidth="180" fitHeight="120"
+                                               preserveRatio="true" smooth="true"
+                                               visible="false" managed="false"/>
+                                </VBox>
+
                                 <Label fx:id="formMessageLabel" wrapText="true" styleClass="form-message"/>
 
                                 <Separator styleClass="form-separator"/>
 
                                 <HBox alignment="CENTER_RIGHT" spacing="10">
-                                    <Button text="Cancel" onAction="#handleCancel" styleClass="cancel-button"/>
-                                    <Button text="Save meal" onAction="#handleSaveMeal" styleClass="save-meal-button">
-                                        <graphic><Label text="&#xE73E;" styleClass="save-meal-icon"/></graphic>
+                                    <Button fx:id="cancelMealButton" text="Cancel" onAction="#handleCancel" styleClass="cancel-button"/>
+                                    <Button fx:id="saveMealButton" text="Save meal" onAction="#handleSaveMeal" styleClass="save-meal-button">
+                                        <graphic>
+                                            <StackPane>
+                                                <Label fx:id="saveMealIcon" text="&#xE73E;" styleClass="save-meal-icon"/>
+                                                <ProgressIndicator fx:id="saveProgress"
+                                                                   prefWidth="16" prefHeight="16"
+                                                                   maxWidth="16" maxHeight="16"
+                                                                   visible="false" managed="false"
+                                                                   styleClass="button-progress"/>
+                                            </StackPane>
+                                        </graphic>
                                     </Button>
                                 </HBox>
                             </VBox>
@@ -206,16 +230,20 @@
                                 <HBox alignment="CENTER_LEFT">
                                     <VBox spacing="6" HBox.hgrow="ALWAYS">
                                         <Label text="WEATHER NOTE" styleClass="weather-note-eyebrow"/>
-                                        <Label text="30°C · Sunny" styleClass="weather-note-title"/>
-                                        <Label text="Warm weather in Accra. A light lunch is a practical option today."
+                                        <Label fx:id="weatherNoteTitleLabel" text="Loading weather..." styleClass="weather-note-title"/>
+                                        <Label fx:id="weatherNoteCopyLabel" text="Fetching live weather for your city."
                                                wrapText="true" styleClass="weather-note-copy"/>
                                     </VBox>
                                     <StackPane styleClass="weather-note-sun">
-                                        <Label text="&#xE706;" styleClass="sun-icon"/>
+                                        <Label fx:id="weatherSunIcon" text="&#xE706;" styleClass="sun-icon"/>
+                                        <ProgressIndicator fx:id="weatherProgress"
+                                                           prefWidth="22" prefHeight="22"
+                                                           maxWidth="22" maxHeight="22"
+                                                           styleClass="weather-progress"/>
                                     </StackPane>
                                 </HBox>
 
-                                <StackPane styleClass="weather-note-image">
+                                <StackPane fx:id="weatherNoteImagePane" styleClass="weather-note-image" visible="false" managed="false">
                                     <ImageView fx:id="weatherImageView" fitWidth="168" fitHeight="168"
                                                preserveRatio="true" smooth="true">
                                         <image>
@@ -225,35 +253,20 @@
                                 </StackPane>
 
                                 <Label text="IDEAS FOR TODAY" styleClass="weather-note-eyebrow"/>
-
-                                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="idea-row">
-                                    <StackPane styleClass="idea-icon-box">
-                                        <Label text="&#xE8F1;" styleClass="idea-icon"/>
-                                    </StackPane>
-                                    <VBox spacing="2">
-                                        <Label text="Jollof rice &amp; fresh salad" styleClass="idea-title"/>
-                                        <Label text="Lunch · light meal idea" styleClass="idea-subtitle"/>
-                                    </VBox>
-                                </HBox>
-
-                                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="idea-row">
-                                    <StackPane styleClass="idea-icon-box">
-                                        <Label text="&#xE706;" styleClass="idea-icon"/>
-                                    </StackPane>
-                                    <VBox spacing="2">
-                                        <Label text="Fruit and yoghurt" styleClass="idea-title"/>
-                                        <Label text="Breakfast · refreshing option" styleClass="idea-subtitle"/>
-                                    </VBox>
-                                </HBox>
+                                <Label fx:id="ideaOneTitleLabel" text="Checking today's weather" styleClass="idea-title"/>
+                                <Label fx:id="ideaOneSubtitleLabel" text="Meal ideas appear after live weather is fetched."
+                                       wrapText="true" styleClass="idea-subtitle"/>
+                                <Label fx:id="ideaTwoTitleLabel" text="" styleClass="idea-title"/>
+                                <Label fx:id="ideaTwoSubtitleLabel" text="" wrapText="true" styleClass="idea-subtitle"/>
 
                                 <Button text="More meal ideas  ›" maxWidth="Infinity" onAction="#openWeatherSuggestions" styleClass="more-ideas-button"/>
                             </VBox>
                         </HBox>
 
                         <HBox alignment="CENTER_LEFT" spacing="9" styleClass="dashboard-footer">
-                            <Label text="Illustrative data" styleClass="footer-text"/>
+                            <Label text="Live meal records" styleClass="footer-text"/>
                             <Label text="•" styleClass="footer-dot"/>
-                            <Label text="UI design preview" styleClass="footer-text"/>
+                            <Label text="Saved to MySQL" styleClass="footer-text"/>
                             <Label text="•" styleClass="footer-dot"/>
                             <Label text="BCS 403 / Group 9" styleClass="footer-text"/>
                         </HBox>

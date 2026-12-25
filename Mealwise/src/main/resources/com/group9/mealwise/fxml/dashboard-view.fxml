@@ -6,6 +6,10 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.SVGPath?>
 
+<!--
+    Overview page. fx:controller links this layout to DashboardController.
+    fx:id lets the controller find a Label or Button by name.
+-->
 <BorderPane
         xmlns="http://javafx.com/javafx/21"
         xmlns:fx="http://javafx.com/fxml/1"
@@ -154,7 +158,7 @@
                         </graphic>
                     </Button>
 
-                    <Button text="&#xE72C;" styleClass="refresh-button"/>
+                    <Button fx:id="refreshButton" text="&#xE72C;" onAction="#handleRefresh" styleClass="refresh-button"/>
                 </HBox>
             </top>
 
@@ -214,16 +218,18 @@
                                       styleClass="suggestion-content">
 
                                     <Label text="WEATHER-BASED SUGGESTION" styleClass="suggestion-eyebrow"/>
-                                    <Label text="Warm day.&#10;Keep lunch light."
+                                    <Label fx:id="suggestionHeadingLabel"
+                                           text="No weather suggestion yet."
                                            wrapText="true"
                                            styleClass="suggestion-heading"/>
-                                    <Label text="It's sunny in Accra today. Try a fresh, simple meal and keep water close between lectures."
+                                    <Label fx:id="suggestionDescriptionLabel"
+                                           text="Meal ideas will appear here after live weather is fetched for your city."
                                            wrapText="true"
                                            styleClass="suggestion-description"/>
                                     <Button text="View meal ideas  ›" onAction="#openWeatherSuggestions" styleClass="suggestion-button"/>
                                 </VBox>
 
-                                <StackPane styleClass="suggestion-image-area" minWidth="0">
+                                <StackPane fx:id="suggestionImageArea" styleClass="suggestion-image-area" minWidth="0" visible="false" managed="false">
                                     <ImageView fx:id="suggestionImageView"
                                                fitWidth="188"
                                                fitHeight="188"
@@ -246,13 +252,13 @@
                                 <HBox alignment="CENTER_LEFT">
                                     <Label text="TODAY'S WEATHER" styleClass="weather-eyebrow"/>
                                     <Region HBox.hgrow="ALWAYS"/>
-                                    <Label text="Sample forecast" styleClass="sample-badge"/>
+                                    <Label fx:id="weatherBadgeLabel" text="Loading" styleClass="sample-badge"/>
                                 </HBox>
 
                                 <HBox alignment="CENTER_LEFT">
                                     <VBox spacing="4">
-                                        <Label text="30°C" styleClass="temperature-label"/>
-                                        <Label text="Sunny  ·  Accra" styleClass="weather-condition"/>
+                                        <Label fx:id="temperatureLabel" text="--°C" styleClass="temperature-label"/>
+                                        <Label fx:id="weatherConditionLabel" text="Weather not loaded yet" styleClass="weather-condition"/>
                                     </VBox>
                                     <Region HBox.hgrow="ALWAYS"/>
                                     <StackPane styleClass="sun-icon-circle">
@@ -271,15 +277,15 @@
 
                                     <VBox spacing="3" GridPane.columnIndex="0">
                                         <Label text="Feels like" styleClass="weather-detail-label"/>
-                                        <Label text="32°C" styleClass="weather-detail-value"/>
+                                        <Label fx:id="feelsLikeLabel" text="--" styleClass="weather-detail-value"/>
                                     </VBox>
                                     <VBox spacing="3" GridPane.columnIndex="1">
                                         <Label text="Humidity" styleClass="weather-detail-label"/>
-                                        <Label text="68%" styleClass="weather-detail-value"/>
+                                        <Label fx:id="humidityLabel" text="--" styleClass="weather-detail-value"/>
                                     </VBox>
                                     <VBox spacing="3" GridPane.columnIndex="2">
                                         <Label text="Wind" styleClass="weather-detail-label"/>
-                                        <Label text="11 km/h" styleClass="weather-detail-value"/>
+                                        <Label fx:id="windLabel" text="--" styleClass="weather-detail-value"/>
                                     </VBox>
                                 </GridPane>
                             </VBox>
@@ -302,7 +308,7 @@
                                     <Label text="&#xE787;" styleClass="stat-symbol"/>
                                 </StackPane>
                                 <VBox spacing="2">
-                                    <Label text="12 / 21" styleClass="stat-number"/>
+                                    <Label fx:id="plannedStatLabel" text="0 / 21" styleClass="stat-number"/>
                                     <Label text="Meals planned this week" styleClass="stat-description"/>
                                 </VBox>
                             </HBox>
@@ -317,7 +323,7 @@
                                     <Label text="&#xE8FD;" styleClass="stat-symbol"/>
                                 </StackPane>
                                 <VBox spacing="2">
-                                    <Label text="1 / 3" styleClass="stat-number"/>
+                                    <Label fx:id="loggedTodayStatLabel" text="0 / 3" styleClass="stat-number"/>
                                     <Label text="Meals logged today" styleClass="stat-description"/>
                                 </VBox>
                             </HBox>
@@ -332,7 +338,7 @@
                                     <Label text="&#xE81C;" styleClass="stat-symbol"/>
                                 </StackPane>
                                 <VBox spacing="2">
-                                    <Label text="8" styleClass="stat-number"/>
+                                    <Label fx:id="totalLoggedStatLabel" text="0" styleClass="stat-number"/>
                                     <Label text="Total meals logged" styleClass="stat-description"/>
                                 </VBox>
                             </HBox>
@@ -348,24 +354,32 @@
                             <Button text="View weekly plan  ›" onAction="#openWeeklyPlanner" styleClass="weekly-plan-link"/>
                         </HBox>
 
-                        <GridPane hgap="14" maxWidth="Infinity" styleClass="meal-grid">
-                            <columnConstraints>
-                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" fillWidth="true"/>
-                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" fillWidth="true"/>
-                                <ColumnConstraints percentWidth="33.34" hgrow="ALWAYS" fillWidth="true"/>
-                            </columnConstraints>
+                        <VBox fx:id="mealPlanEmptyState" spacing="8" alignment="CENTER" maxWidth="Infinity" styleClass="empty-state">
+                            <StackPane styleClass="empty-state-icon">
+                                <Label text="&#xE8FD;" styleClass="empty-state-symbol"/>
+                            </StackPane>
+                            <Label text="Nothing on the plate yet" styleClass="empty-state-title"/>
+                            <Label text="Breakfast, lunch, and dinner appear here after you log them for today."
+                                   wrapText="true" maxWidth="420" textAlignment="CENTER" styleClass="empty-state-copy"/>
+                            <Button text="Log a meal" onAction="#openLogMeal" styleClass="empty-state-button">
+                                <graphic><Label text="&#xE710;" styleClass="log-meal-icon"/></graphic>
+                            </Button>
+                        </VBox>
 
-                            <VBox spacing="10"
-                                  maxWidth="Infinity"
-                                  styleClass="meal-card"
-                                  GridPane.columnIndex="0"
-                                  GridPane.hgrow="ALWAYS">
+                        <HBox fx:id="mealCardsRow" spacing="14" alignment="CENTER_LEFT" visible="false" managed="false">
+                            <VBox fx:id="breakfastCard"
+                                  spacing="10"
+                                  prefWidth="320"
+                                  maxWidth="380"
+                                  styleClass="meal-card">
                                 <StackPane styleClass="meal-image, breakfast-background">
                                     <ImageView fx:id="breakfastImageView"
                                                fitWidth="96"
                                                fitHeight="96"
                                                preserveRatio="true"
                                                smooth="true"
+                                               visible="false"
+                                               managed="false"
                                                styleClass="food-image">
                                         <image>
                                             <Image url="@../images/food/breakfast.png"/>
@@ -375,31 +389,33 @@
                                            styleClass="meal-type-badge"
                                            StackPane.alignment="TOP_LEFT"/>
                                 </StackPane>
-                                <Label text="Oats, banana &amp; groundnuts" styleClass="meal-name"/>
-                                <Label text="Quick start before morning lectures."
+                                <Label fx:id="breakfastNameLabel" text="No meal logged" styleClass="meal-name"/>
+                                <Label fx:id="breakfastNoteLabel" text="Log a breakfast to see it here."
                                        wrapText="true"
                                        styleClass="meal-description"/>
                                 <Region VBox.vgrow="ALWAYS"/>
                                 <Separator styleClass="meal-separator"/>
                                 <HBox alignment="CENTER_LEFT">
                                     <Label text="&#xE823;" styleClass="meal-time-icon"/>
-                                    <Label text="7:30 AM" styleClass="meal-time"/>
+                                    <Label fx:id="breakfastTimeLabel" text="--" styleClass="meal-time"/>
                                     <Region HBox.hgrow="ALWAYS"/>
-                                    <Label text="Logged" styleClass="meal-status, logged-status"/>
+                                    <Label fx:id="breakfastStatusLabel" text="—" styleClass="meal-status"/>
                                 </HBox>
                             </VBox>
 
-                            <VBox spacing="10"
-                                  maxWidth="Infinity"
-                                  styleClass="meal-card"
-                                  GridPane.columnIndex="1"
-                                  GridPane.hgrow="ALWAYS">
+                            <VBox fx:id="lunchCard"
+                                  spacing="10"
+                                  prefWidth="320"
+                                  maxWidth="380"
+                                  styleClass="meal-card">
                                 <StackPane styleClass="meal-image, lunch-background">
                                     <ImageView fx:id="lunchImageView"
                                                fitWidth="96"
                                                fitHeight="96"
                                                preserveRatio="true"
                                                smooth="true"
+                                               visible="false"
+                                               managed="false"
                                                styleClass="food-image">
                                         <image>
                                             <Image url="@../images/food/lunch.png"/>
@@ -409,31 +425,33 @@
                                            styleClass="meal-type-badge"
                                            StackPane.alignment="TOP_LEFT"/>
                                 </StackPane>
-                                <Label text="Jollof rice &amp; salad" styleClass="meal-name"/>
-                                <Label text="A light, balanced lunch for a warm day."
+                                <Label fx:id="lunchNameLabel" text="No meal logged" styleClass="meal-name"/>
+                                <Label fx:id="lunchNoteLabel" text="Log a lunch to see it here."
                                        wrapText="true"
                                        styleClass="meal-description"/>
                                 <Region VBox.vgrow="ALWAYS"/>
                                 <Separator styleClass="meal-separator"/>
                                 <HBox alignment="CENTER_LEFT">
                                     <Label text="&#xE823;" styleClass="meal-time-icon"/>
-                                    <Label text="12:30 PM" styleClass="meal-time"/>
+                                    <Label fx:id="lunchTimeLabel" text="--" styleClass="meal-time"/>
                                     <Region HBox.hgrow="ALWAYS"/>
-                                    <Label text="Planned" styleClass="meal-status, planned-status"/>
+                                    <Label fx:id="lunchStatusLabel" text="—" styleClass="meal-status"/>
                                 </HBox>
                             </VBox>
 
-                            <VBox spacing="10"
-                                  maxWidth="Infinity"
-                                  styleClass="meal-card"
-                                  GridPane.columnIndex="2"
-                                  GridPane.hgrow="ALWAYS">
+                            <VBox fx:id="dinnerCard"
+                                  spacing="10"
+                                  prefWidth="320"
+                                  maxWidth="380"
+                                  styleClass="meal-card">
                                 <StackPane styleClass="meal-image, dinner-background">
                                     <ImageView fx:id="dinnerImageView"
                                                fitWidth="96"
                                                fitHeight="96"
                                                preserveRatio="true"
                                                smooth="true"
+                                               visible="false"
+                                               managed="false"
                                                styleClass="food-image">
                                         <image>
                                             <Image url="@../images/food/dinner.png"/>
@@ -443,25 +461,25 @@
                                            styleClass="meal-type-badge"
                                            StackPane.alignment="TOP_LEFT"/>
                                 </StackPane>
-                                <Label text="Chicken &amp; vegetable soup" styleClass="meal-name"/>
-                                <Label text="A comforting meal after classes."
+                                <Label fx:id="dinnerNameLabel" text="No meal logged" styleClass="meal-name"/>
+                                <Label fx:id="dinnerNoteLabel" text="Log a dinner to see it here."
                                        wrapText="true"
                                        styleClass="meal-description"/>
                                 <Region VBox.vgrow="ALWAYS"/>
                                 <Separator styleClass="meal-separator"/>
                                 <HBox alignment="CENTER_LEFT">
                                     <Label text="&#xE823;" styleClass="meal-time-icon"/>
-                                    <Label text="6:30 PM" styleClass="meal-time"/>
+                                    <Label fx:id="dinnerTimeLabel" text="--" styleClass="meal-time"/>
                                     <Region HBox.hgrow="ALWAYS"/>
-                                    <Label text="Planned" styleClass="meal-status, planned-status"/>
+                                    <Label fx:id="dinnerStatusLabel" text="—" styleClass="meal-status"/>
                                 </HBox>
                             </VBox>
-                        </GridPane>
+                        </HBox>
 
                         <HBox alignment="CENTER_LEFT" spacing="9" styleClass="dashboard-footer">
-                            <Label text="Illustrative data" styleClass="footer-text"/>
+                            <Label text="Live meal records" styleClass="footer-text"/>
                             <Label text="•" styleClass="footer-dot"/>
-                            <Label text="UI design preview" styleClass="footer-text"/>
+                            <Label text="Loaded from MySQL" styleClass="footer-text"/>
                             <Label text="•" styleClass="footer-dot"/>
                             <Label text="BCS 403 / Group 9" styleClass="footer-text"/>
                         </HBox>

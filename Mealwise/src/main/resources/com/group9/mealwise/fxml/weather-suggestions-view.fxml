@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.SVGPath?>
 
@@ -74,7 +72,7 @@
                     <Button fx:id="locationButton" text="Accra, Ghana" styleClass="location-button">
                         <graphic><Label text="&#xE707;" styleClass="topbar-icon"/></graphic>
                     </Button>
-                    <Button text="&#xE72C;" styleClass="refresh-button"/>
+                    <Button fx:id="refreshButton" text="&#xE72C;" onAction="#handleRefresh" styleClass="refresh-button"/>
                 </HBox>
             </top>
             <center>
@@ -92,9 +90,9 @@
                         </HBox>
 
                         <HBox spacing="16" maxWidth="Infinity">
-                            <VBox spacing="10" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="condition-card, active-condition">
+                            <VBox fx:id="hotConditionCard" spacing="10" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="condition-card">
                                 <HBox alignment="CENTER_LEFT">
-                                    <Label text="Current · sample" styleClass="soft-tag"/>
+                                    <Label fx:id="hotConditionTagLabel" text="Hot weather rule" styleClass="soft-tag"/>
                                     <Region HBox.hgrow="ALWAYS"/>
                                     <StackPane styleClass="sun-icon-circle">
                                         <Label text="&#xE706;" styleClass="sun-icon"/>
@@ -103,9 +101,9 @@
                                 <Label text="Warm / sunny weather" styleClass="condition-title"/>
                                 <Label text="Choose lighter, refreshing meals and keep water handy." wrapText="true" styleClass="condition-copy"/>
                             </VBox>
-                            <VBox spacing="10" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="condition-card">
+                            <VBox fx:id="coolConditionCard" spacing="10" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="condition-card">
                                 <HBox alignment="CENTER_LEFT">
-                                    <Label text="When conditions change" styleClass="blue-tag"/>
+                                    <Label fx:id="coolConditionTagLabel" text="Cool weather rule" styleClass="blue-tag"/>
                                     <Region HBox.hgrow="ALWAYS"/>
                                     <StackPane styleClass="rain-icon-circle">
                                         <Label text="&#xE753;" styleClass="rain-icon"/>
@@ -118,79 +116,31 @@
 
                         <HBox alignment="CENTER_LEFT">
                             <VBox spacing="4">
-                                <Label text="Meals for a warm day" styleClass="meal-section-title"/>
-                                <Label text="Flexible suggestions, not dietary requirements." styleClass="meal-section-description"/>
+                                <Label fx:id="suggestionSectionTitleLabel" text="Meal ideas" styleClass="meal-section-title"/>
+                                <Label fx:id="suggestionSectionCopyLabel" text="Fetching live weather for your city." styleClass="meal-section-description"/>
                             </VBox>
                             <Region HBox.hgrow="ALWAYS"/>
-                            <Label text="Accra" styleClass="soft-tag"/>
+                            <Label fx:id="weatherSummaryTagLabel" text="Loading" styleClass="soft-tag"/>
                         </HBox>
 
-                        <GridPane hgap="14" maxWidth="Infinity">
-                            <columnConstraints>
-                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
-                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
-                                <ColumnConstraints percentWidth="33.34" hgrow="ALWAYS"/>
-                            </columnConstraints>
-
-                            <VBox spacing="10" maxWidth="Infinity" styleClass="meal-card" GridPane.columnIndex="0" GridPane.hgrow="ALWAYS">
-                                <StackPane styleClass="meal-image, breakfast-background">
-                                    <ImageView fitWidth="96" fitHeight="96" preserveRatio="true" smooth="true">
-                                        <image><Image url="@../images/food/breakfast.png"/></image>
-                                    </ImageView>
-                                    <Label text="Breakfast" styleClass="meal-type-badge" StackPane.alignment="TOP_LEFT"/>
-                                </StackPane>
-                                <Label text="Fruit, oats &amp; yoghurt" styleClass="meal-name"/>
-                                <Label text="A refreshing, quick meal before class." wrapText="true" styleClass="meal-description"/>
-                                <Region VBox.vgrow="ALWAYS"/>
-                                <Separator styleClass="meal-separator"/>
-                                <HBox alignment="CENTER_LEFT">
-                                    <Label text="Breakfast" styleClass="meal-time"/>
-                                    <Region HBox.hgrow="ALWAYS"/>
-                                    <Button text="Add to plan +" onAction="#openLogMeal" styleClass="add-plan-link"/>
-                                </HBox>
-                            </VBox>
-
-                            <VBox spacing="10" maxWidth="Infinity" styleClass="meal-card" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS">
-                                <StackPane styleClass="meal-image, lunch-background">
-                                    <ImageView fitWidth="96" fitHeight="96" preserveRatio="true" smooth="true">
-                                        <image><Image url="@../images/food/lunch.png"/></image>
-                                    </ImageView>
-                                    <Label text="Lunch" styleClass="meal-type-badge" StackPane.alignment="TOP_LEFT"/>
-                                </StackPane>
-                                <Label text="Jollof rice &amp; fresh salad" styleClass="meal-name"/>
-                                <Label text="A lighter plate on a sunny afternoon." wrapText="true" styleClass="meal-description"/>
-                                <Region VBox.vgrow="ALWAYS"/>
-                                <Separator styleClass="meal-separator"/>
-                                <HBox alignment="CENTER_LEFT">
-                                    <Label text="Lunch" styleClass="meal-time"/>
-                                    <Region HBox.hgrow="ALWAYS"/>
-                                    <Button text="Add to plan +" onAction="#openLogMeal" styleClass="add-plan-link"/>
-                                </HBox>
-                            </VBox>
-
-                            <VBox spacing="10" maxWidth="Infinity" styleClass="meal-card" GridPane.columnIndex="2" GridPane.hgrow="ALWAYS">
-                                <StackPane styleClass="meal-image, dinner-background">
-                                    <ImageView fitWidth="96" fitHeight="96" preserveRatio="true" smooth="true">
-                                        <image><Image url="@../images/food/dinner.png"/></image>
-                                    </ImageView>
-                                    <Label text="Dinner" styleClass="meal-type-badge" StackPane.alignment="TOP_LEFT"/>
-                                </StackPane>
-                                <Label text="Grilled fish &amp; vegetables" styleClass="meal-name"/>
-                                <Label text="A simple dinner after a long day." wrapText="true" styleClass="meal-description"/>
-                                <Region VBox.vgrow="ALWAYS"/>
-                                <Separator styleClass="meal-separator"/>
-                                <HBox alignment="CENTER_LEFT">
-                                    <Label text="Dinner" styleClass="meal-time"/>
-                                    <Region HBox.hgrow="ALWAYS"/>
-                                    <Button text="Add to plan +" onAction="#openLogMeal" styleClass="add-plan-link"/>
-                                </HBox>
-                            </VBox>
-                        </GridPane>
+                        <!-- No sample meal cards. The student logs the meals they actually eat. -->
+                        <VBox fx:id="suggestionsEmptyState" spacing="8" alignment="CENTER" maxWidth="Infinity" styleClass="empty-state">
+                            <StackPane styleClass="empty-state-icon">
+                                <Label text="&#xE706;" styleClass="empty-state-symbol"/>
+                            </StackPane>
+                            <Label fx:id="suggestionsEmptyTitleLabel" text="Checking today's weather" styleClass="empty-state-title"/>
+                            <Label fx:id="suggestionsEmptyCopyLabel" text="Live weather will decide whether today calls for a light meal or a warm meal."
+                                   wrapText="true" maxWidth="420" textAlignment="CENTER" styleClass="empty-state-copy"/>
+                            <Button fx:id="suggestionsEmptyButton" text="Log a meal" onAction="#openLogMeal"
+                                    visible="false" managed="false" styleClass="empty-state-button">
+                                <graphic><Label text="&#xE710;" styleClass="log-meal-icon"/></graphic>
+                            </Button>
+                        </VBox>
 
                         <HBox alignment="CENTER_LEFT" spacing="9" styleClass="dashboard-footer">
-                            <Label text="Illustrative data" styleClass="footer-text"/>
+                            <Label text="Weather suggestions" styleClass="footer-text"/>
                             <Label text="•" styleClass="footer-dot"/>
-                            <Label text="UI design preview" styleClass="footer-text"/>
+                            <Label fx:id="weatherFooterLabel" text="Live weather from Open-Meteo" styleClass="footer-text"/>
                             <Label text="•" styleClass="footer-dot"/>
                             <Label text="BCS 403 / Group 9" styleClass="footer-text"/>
                         </HBox>

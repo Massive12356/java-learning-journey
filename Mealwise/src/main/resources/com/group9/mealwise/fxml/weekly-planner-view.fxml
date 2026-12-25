@@ -72,7 +72,7 @@
                     <Button fx:id="locationButton" text="Accra, Ghana" styleClass="location-button">
                         <graphic><Label text="&#xE707;" styleClass="topbar-icon"/></graphic>
                     </Button>
-                    <Button text="&#xE72C;" styleClass="refresh-button"/>
+                    <Button fx:id="refreshButton" text="&#xE72C;" onAction="#handleRefresh" styleClass="refresh-button"/>
                 </HBox>
             </top>
             <center>
@@ -90,102 +90,54 @@
                         </HBox>
 
                         <HBox alignment="CENTER_LEFT" spacing="12" styleClass="page-toolbar">
-                            <Button text="&#xE76B;" styleClass="icon-nav-button"/>
+                            <Button text="&#xE76B;" onAction="#showPreviousWeek" styleClass="icon-nav-button"/>
                             <VBox spacing="2">
-                                <Label text="21–27 December 2026" styleClass="week-range"/>
-                                <Label text="Week 52 · Accra, Ghana" styleClass="week-meta"/>
+                                <Label fx:id="weekRangeLabel" text="This week" styleClass="week-range"/>
+                                <Label fx:id="weekMetaLabel" text="Accra, Ghana" styleClass="week-meta"/>
                             </VBox>
-                            <Button text="&#xE76C;" styleClass="icon-nav-button"/>
+                            <Button text="&#xE76C;" onAction="#showNextWeek" styleClass="icon-nav-button"/>
                             <Region HBox.hgrow="ALWAYS"/>
-                            <Label text="12 meals planned" styleClass="soft-tag"/>
-                            <Button text="Today" styleClass="today-button"/>
+                            <Label fx:id="plannedCountLabel" text="0 meals planned" styleClass="soft-tag"/>
+                            <Button text="Today" onAction="#showCurrentWeek" styleClass="today-button"/>
                         </HBox>
 
                         <VBox styleClass="table-panel" maxWidth="Infinity">
                             <HBox alignment="CENTER_LEFT" styleClass="table-header-block">
                                 <VBox spacing="3">
                                     <Label text="Meal schedule" styleClass="table-title"/>
-                                    <Label text="Sample weekly TableView" styleClass="table-subtitle"/>
+                                    <Label text="Weekly meals loaded from MySQL" styleClass="table-subtitle"/>
                                 </VBox>
                                 <Region HBox.hgrow="ALWAYS"/>
                                 <Label text="All meals · 7 days" styleClass="table-subtitle"/>
                             </HBox>
 
-                            <HBox styleClass="schedule-head">
-                                <Label text="Day / Date" styleClass="schedule-head-label" HBox.hgrow="ALWAYS" maxWidth="Infinity" prefWidth="120"/>
-                                <Label text="Weather" styleClass="schedule-head-label" prefWidth="130"/>
-                                <Label text="Breakfast" styleClass="schedule-head-label" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="Lunch" styleClass="schedule-head-label" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="Dinner" styleClass="schedule-head-label" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="" prefWidth="54"/>
-                            </HBox>
-
-                            <HBox alignment="CENTER_LEFT" styleClass="schedule-row">
-                                <VBox prefWidth="120"><Label text="Mon" styleClass="day-name"/><Label text="21 Dec" styleClass="day-date"/></VBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" prefWidth="130"><Label text="&#xE706;" styleClass="weather-icon-sun"/><VBox><Label text="29°C" styleClass="weather-temp"/><Label text="Sunny" styleClass="weather-condition"/></VBox></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-breakfast"/><Label text="Oats &amp; banana" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-lunch"/><Label text="Waakye &amp; egg" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-dinner"/><Label text="Vegetable stew" styleClass="meal-cell-text"/></HBox>
-                                <Button text="Edit" onAction="#openLogMeal" styleClass="edit-link" prefWidth="54"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="schedule-row">
-                                <VBox prefWidth="120"><Label text="Tue" styleClass="day-name"/><Label text="22 Dec" styleClass="day-date"/></VBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" prefWidth="130"><Label text="&#xE753;" styleClass="weather-icon-cloud"/><VBox><Label text="27°C" styleClass="weather-temp"/><Label text="Cloudy" styleClass="weather-condition"/></VBox></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-breakfast"/><Label text="Bread &amp; omelette" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-lunch"/><Label text="Rice &amp; chicken" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-dinner"/><Label text="Yam &amp; palava sauce" styleClass="meal-cell-text"/></HBox>
-                                <Button text="Edit" onAction="#openLogMeal" styleClass="edit-link" prefWidth="54"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="schedule-row, today-row">
-                                <VBox prefWidth="120"><HBox spacing="6" alignment="CENTER_LEFT"><Label text="Wed" styleClass="day-name"/><Label text="Today" styleClass="soft-tag"/></HBox><Label text="23 Dec" styleClass="day-date"/></VBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" prefWidth="130"><Label text="&#xE706;" styleClass="weather-icon-sun"/><VBox><Label text="30°C" styleClass="weather-temp"/><Label text="Sunny" styleClass="weather-condition"/></VBox></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-breakfast"/><Label text="Oats &amp; groundnuts" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-lunch"/><Label text="Jollof rice &amp; salad" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-dinner"/><Label text="Chicken soup" styleClass="meal-cell-text"/></HBox>
-                                <Button text="Edit" onAction="#openLogMeal" styleClass="edit-link" prefWidth="54"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="schedule-row">
-                                <VBox prefWidth="120"><Label text="Thu" styleClass="day-name"/><Label text="24 Dec" styleClass="day-date"/></VBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" prefWidth="130"><Label text="&#xE753;" styleClass="weather-icon-rain"/><VBox><Label text="25°C" styleClass="weather-temp"/><Label text="Rainy" styleClass="weather-condition"/></VBox></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-breakfast"/><Label text="Tom brown" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-lunch"/><Label text="Banku &amp; okro" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-dinner"/><Label text="Light soup" styleClass="meal-cell-text"/></HBox>
-                                <Button text="Edit" onAction="#openLogMeal" styleClass="edit-link" prefWidth="54"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="schedule-row">
-                                <VBox prefWidth="120"><Label text="Fri" styleClass="day-name"/><Label text="25 Dec" styleClass="day-date"/></VBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" prefWidth="130"><Label text="&#xE753;" styleClass="weather-icon-cloud"/><VBox><Label text="28°C" styleClass="weather-temp"/><Label text="Cloudy" styleClass="weather-condition"/></VBox></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-breakfast"/><Label text="Fruit &amp; yoghurt" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-lunch"/><Label text="Rice &amp; beans" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-dinner"/><Label text="Grilled fish &amp; yam" styleClass="meal-cell-text"/></HBox>
-                                <Button text="Edit" onAction="#openLogMeal" styleClass="edit-link" prefWidth="54"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="schedule-row">
-                                <VBox prefWidth="120"><Label text="Sat" styleClass="day-name"/><Label text="26 Dec" styleClass="day-date"/></VBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" prefWidth="130"><Label text="&#xE706;" styleClass="weather-icon-sun"/><VBox><Label text="31°C" styleClass="weather-temp"/><Label text="Sunny" styleClass="weather-condition"/></VBox></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-breakfast"/><Label text="Oats &amp; fruit" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-lunch"/><Label text="Salad &amp; chicken" styleClass="meal-cell-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-dinner"/><Label text="Not planned" styleClass="unplanned-text"/></HBox>
-                                <Button text="Edit" onAction="#openLogMeal" styleClass="edit-link" prefWidth="54"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="schedule-row">
-                                <VBox prefWidth="120"><Label text="Sun" styleClass="day-name"/><Label text="27 Dec" styleClass="day-date"/></VBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" prefWidth="130"><Label text="&#xE753;" styleClass="weather-icon-rain"/><VBox><Label text="25°C" styleClass="weather-temp"/><Label text="Rainy" styleClass="weather-condition"/></VBox></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-breakfast"/><Label text="Not planned" styleClass="unplanned-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-lunch"/><Label text="Not planned" styleClass="unplanned-text"/></HBox>
-                                <HBox spacing="8" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" maxWidth="Infinity"><Label text="●" styleClass="meal-dot, dot-dinner"/><Label text="Not planned" styleClass="unplanned-text"/></HBox>
-                                <Button text="Edit" onAction="#openLogMeal" styleClass="edit-link" prefWidth="54"/>
-                            </HBox>
+                            <TableView fx:id="weekTable" prefHeight="360" styleClass="meal-table">
+                                <columns>
+                                    <TableColumn fx:id="dayColumn" text="Day / Date" prefWidth="160"/>
+                                    <TableColumn fx:id="weatherColumn" text="Weather" prefWidth="150"/>
+                                    <TableColumn fx:id="breakfastColumn" text="Breakfast" prefWidth="180"/>
+                                    <TableColumn fx:id="lunchColumn" text="Lunch" prefWidth="180"/>
+                                    <TableColumn fx:id="dinnerColumn" text="Dinner" prefWidth="180"/>
+                                </columns>
+                                <placeholder>
+                                    <VBox spacing="6" alignment="CENTER" styleClass="table-empty-state">
+                                        <Label text="&#xE787;" styleClass="empty-state-symbol"/>
+                                        <Label text="No meals planned this week" styleClass="empty-state-title"/>
+                                        <Label text="Add a planned meal and it will appear on the matching day."
+                                               wrapText="true" styleClass="empty-state-copy"/>
+                                    </VBox>
+                                </placeholder>
+                            </TableView>
 
                             <HBox styleClass="table-footer-bar">
-                                <Label text="7 days · 3 meal slots per day · Weather shown is illustrative" styleClass="table-footer-text"/>
+                                <Label fx:id="weekFooterLabel" text="7 days · 3 meal slots per day" styleClass="table-footer-text"/>
                             </HBox>
                         </VBox>
 
                         <HBox alignment="CENTER_LEFT" spacing="9" styleClass="dashboard-footer">
-                            <Label text="Illustrative data" styleClass="footer-text"/>
+                            <Label text="Live meal records" styleClass="footer-text"/>
                             <Label text="•" styleClass="footer-dot"/>
-                            <Label text="UI design preview" styleClass="footer-text"/>
+                            <Label text="Loaded from MySQL" styleClass="footer-text"/>
                             <Label text="•" styleClass="footer-dot"/>
                             <Label text="BCS 403 / Group 9" styleClass="footer-text"/>
                         </HBox>

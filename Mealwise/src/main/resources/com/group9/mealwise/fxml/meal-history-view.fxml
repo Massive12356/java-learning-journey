@@ -72,7 +72,7 @@
                     <Button fx:id="locationButton" text="Accra, Ghana" styleClass="location-button">
                         <graphic><Label text="&#xE707;" styleClass="topbar-icon"/></graphic>
                     </Button>
-                    <Button text="&#xE72C;" styleClass="refresh-button"/>
+                    <Button fx:id="refreshButton" text="&#xE72C;" onAction="#handleRefresh" styleClass="refresh-button"/>
                 </HBox>
             </top>
             <center>
@@ -90,92 +90,52 @@
                         </HBox>
 
                         <HBox alignment="CENTER_LEFT" spacing="10" styleClass="history-toolbar">
-                            <Label text="21–23 Dec 2026" styleClass="soft-tag"/>
-                            <Label text="All meal types" styleClass="soft-tag"/>
+                            <Label fx:id="historyRangeLabel" text="All records" styleClass="soft-tag"/>
+                            <ComboBox fx:id="mealTypeFilter" prefWidth="150"/>
                             <Region HBox.hgrow="ALWAYS"/>
-                            <Button text="Search records" styleClass="search-button">
+                            <TextField fx:id="searchField" promptText="Search meal name" prefWidth="180" styleClass="form-input"/>
+                            <Button text="Search records" onAction="#searchRecords" styleClass="search-button">
                                 <graphic><Label text="&#xE721;" styleClass="history-search-icon"/></graphic>
                             </Button>
+                            <Button fx:id="editMealButton" text="Edit" onAction="#editSelectedMeal"
+                                    disable="true" styleClass="search-button"/>
+                            <Button fx:id="removeMealButton" text="Remove" onAction="#removeSelectedMeal"
+                                    disable="true" styleClass="remove-meal-button"/>
                         </HBox>
 
                         <VBox styleClass="table-panel" maxWidth="Infinity">
                             <VBox spacing="3" styleClass="table-header-block">
                                 <Label text="Meal logs" styleClass="table-title"/>
-                                <Label text="Sample records for the MySQL history TableView" styleClass="table-subtitle"/>
+                                <Label text="Select a row, then edit or remove that meal." styleClass="table-subtitle"/>
                             </VBox>
-                            <HBox styleClass="history-head">
-                                <Label text="Date" styleClass="history-head-label" prefWidth="110"/>
-                                <Label text="Type" styleClass="history-head-label" prefWidth="130"/>
-                                <Label text="Meal" styleClass="history-head-label" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="City" styleClass="history-head-label" prefWidth="110"/>
-                                <Label text="Weather" styleClass="history-head-label" prefWidth="140"/>
-                                <Label text="Status" styleClass="history-head-label" prefWidth="110"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="history-row">
-                                <Label text="23 Dec" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="Breakfast" styleClass="history-cell" prefWidth="130"/>
-                                <Label text="Oats, banana &amp; groundnuts" styleClass="history-cell" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="Accra" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="30°C Sunny" styleClass="history-cell" prefWidth="140"/>
-                                <Label text="Logged" styleClass="logged-badge" prefWidth="110"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="history-row">
-                                <Label text="22 Dec" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="Dinner" styleClass="history-cell" prefWidth="130"/>
-                                <Label text="Yam &amp; palava sauce" styleClass="history-cell" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="Accra" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="27°C Cloudy" styleClass="history-cell" prefWidth="140"/>
-                                <Label text="Logged" styleClass="logged-badge" prefWidth="110"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="history-row">
-                                <Label text="22 Dec" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="Lunch" styleClass="history-cell" prefWidth="130"/>
-                                <Label text="Rice &amp; chicken" styleClass="history-cell" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="Accra" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="27°C Cloudy" styleClass="history-cell" prefWidth="140"/>
-                                <Label text="Logged" styleClass="logged-badge" prefWidth="110"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="history-row">
-                                <Label text="22 Dec" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="Breakfast" styleClass="history-cell" prefWidth="130"/>
-                                <Label text="Bread &amp; omelette" styleClass="history-cell" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="Accra" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="27°C Cloudy" styleClass="history-cell" prefWidth="140"/>
-                                <Label text="Logged" styleClass="logged-badge" prefWidth="110"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="history-row">
-                                <Label text="21 Dec" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="Dinner" styleClass="history-cell" prefWidth="130"/>
-                                <Label text="Vegetable stew" styleClass="history-cell" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="Accra" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="29°C Sunny" styleClass="history-cell" prefWidth="140"/>
-                                <Label text="Logged" styleClass="logged-badge" prefWidth="110"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="history-row">
-                                <Label text="21 Dec" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="Lunch" styleClass="history-cell" prefWidth="130"/>
-                                <Label text="Waakye &amp; egg" styleClass="history-cell" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="Accra" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="29°C Sunny" styleClass="history-cell" prefWidth="140"/>
-                                <Label text="Logged" styleClass="logged-badge" prefWidth="110"/>
-                            </HBox>
-                            <HBox alignment="CENTER_LEFT" styleClass="history-row">
-                                <Label text="21 Dec" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="Breakfast" styleClass="history-cell" prefWidth="130"/>
-                                <Label text="Oats &amp; banana" styleClass="history-cell" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                                <Label text="Accra" styleClass="history-cell" prefWidth="110"/>
-                                <Label text="29°C Sunny" styleClass="history-cell" prefWidth="140"/>
-                                <Label text="Logged" styleClass="logged-badge" prefWidth="110"/>
-                            </HBox>
+                            <TableView fx:id="historyTable" prefHeight="380" styleClass="meal-table">
+                                <columns>
+                                    <TableColumn fx:id="dateColumn" text="Date" prefWidth="110"/>
+                                    <TableColumn fx:id="typeColumn" text="Type" prefWidth="130"/>
+                                    <TableColumn fx:id="mealColumn" text="Meal" prefWidth="260"/>
+                                    <TableColumn fx:id="cityColumn" text="City" prefWidth="120"/>
+                                    <TableColumn fx:id="weatherColumn" text="Weather" prefWidth="150"/>
+                                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
+                                    <TableColumn fx:id="photoColumn" text="Photo" prefWidth="90"/>
+                                </columns>
+                                <placeholder>
+                                    <VBox spacing="6" alignment="CENTER" styleClass="table-empty-state">
+                                        <Label text="&#xE81C;" styleClass="empty-state-symbol"/>
+                                        <Label text="No meal records yet" styleClass="empty-state-title"/>
+                                        <Label text="Log a meal and it will show up here with the weather and status."
+                                               wrapText="true" styleClass="empty-state-copy"/>
+                                    </VBox>
+                                </placeholder>
+                            </TableView>
                             <HBox styleClass="table-footer-bar">
-                                <Label text="7 sample meal records" styleClass="table-footer-text"/>
+                                <Label fx:id="historyFooterLabel" text="0 meal records" styleClass="table-footer-text"/>
                             </HBox>
                         </VBox>
 
                         <HBox alignment="CENTER_LEFT" spacing="9" styleClass="dashboard-footer">
-                            <Label text="Illustrative data" styleClass="footer-text"/>
+                            <Label text="Live meal records" styleClass="footer-text"/>
                             <Label text="•" styleClass="footer-dot"/>
-                            <Label text="UI design preview" styleClass="footer-text"/>
+                            <Label text="Loaded from MySQL" styleClass="footer-text"/>
                             <Label text="•" styleClass="footer-dot"/>
                             <Label text="BCS 403 / Group 9" styleClass="footer-text"/>
                         </HBox>

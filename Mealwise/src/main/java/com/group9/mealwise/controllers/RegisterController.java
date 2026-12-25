@@ -27,6 +27,10 @@ import javafx.stage.StageStyle;
 import java.io.IOException;
 import java.sql.SQLException;
 
+/**
+ * Controller for account creation.
+ * AuthService validates the form, hashes the password, and saves the student in MySQL.
+ */
 public class RegisterController {
 
     // Form fields

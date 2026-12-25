@@ -6,6 +6,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.layout.*?>
 
+<!-- Login page. Successful sign-in opens the dashboard. -->
 <AnchorPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.group9.mealwise.controllers.LoginController"

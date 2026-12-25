@@ -17,6 +17,28 @@
     -fx-background-color: #F3F6EF;
 }
 
+.choose-photo-button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DCE4D8;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-text-fill: #254B38;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 40;
+    -fx-padding: 0 14 0 14;
+    -fx-cursor: hand;
+}
+
+.choose-photo-button:hover {
+    -fx-background-color: #F3F6EF;
+}
+
+.photo-file-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #5F7264;
+}
+
 .back-icon,
 .meal-type-icon,
 .save-meal-icon,
@@ -185,6 +207,21 @@
 .save-meal-icon {
     -fx-font-size: 12px;
     -fx-text-fill: #FFFFFF;
+}
+
+.button-progress,
+.weather-progress {
+    -fx-progress-color: #FFFFFF;
+}
+
+.weather-progress {
+    -fx-progress-color: #1F4A36;
+}
+
+.save-meal-button:disabled,
+.cancel-button:disabled,
+.choose-photo-button:disabled {
+    -fx-opacity: 0.7;
 }
 
 .form-message {

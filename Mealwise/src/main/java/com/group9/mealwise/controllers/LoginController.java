@@ -21,6 +21,10 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Optional;
 
+/**
+ * Controller for the login screen.
+ * It checks the email and password with AuthService, then opens the dashboard.
+ */
 public class LoginController {
 
     @FXML
@@ -98,6 +102,7 @@ public class LoginController {
         hideMessage();
         setLoading(true);
 
+        // Run the database login off the JavaFX thread so the window does not freeze.
         Task<Optional<User>> loginTask = new Task<>() {
 
             @Override

@@ -233,3 +233,75 @@
     -fx-font-size: 12px;
     -fx-text-fill: #254B38;
 }
+
+.remove-meal-button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E4C8C2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #8C3B32;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-pref-height: 36;
+    -fx-padding: 0 14 0 14;
+    -fx-cursor: hand;
+}
+
+.remove-meal-button:hover {
+    -fx-background-color: #F8EEEB;
+}
+
+.remove-meal-button:disabled,
+.search-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.form-input {
+    -fx-background-color: #FBFBF8;
+    -fx-border-color: #DCE4D8;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-pref-height: 36;
+    -fx-padding: 0 10 0 10;
+}
+
+.meal-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent;
+    -fx-padding: 0 8 8 8;
+}
+
+.meal-table .column-header-background {
+    -fx-background-color: #F4F6F0;
+}
+
+.meal-table .column-header,
+.meal-table .filler {
+    -fx-background-color: #F4F6F0;
+    -fx-border-color: transparent;
+    -fx-size: 38;
+}
+
+.meal-table .column-header .label {
+    -fx-text-fill: #778B7C;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.meal-table .table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E9ECE5 transparent;
+    -fx-cell-size: 42;
+}
+
+.meal-table .table-row-cell:odd {
+    -fx-background-color: #FBFCF9;
+}
+
+.meal-table .table-cell {
+    -fx-text-fill: #344E3E;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 10 0 10;
+}

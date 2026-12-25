@@ -5,6 +5,10 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+/**
+ * Opens a JDBC connection to the local MySQL database mealwise_db.
+ * Change USERNAME and PASSWORD to match the MySQL account on your computer.
+ */
 public class DatabaseConfig {
 
     private static final String URL =

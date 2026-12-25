@@ -8,6 +8,11 @@ import com.group9.mealwise.utils.PasswordUtil;
 import java.sql.SQLException;
 import java.util.Optional;
 
+/**
+ * Authentication rules for Group 9:
+ * register a student, hash the password, and check login details.
+ * Controllers call this class instead of writing SQL themselves.
+ */
 public class AuthService {
 
     private final UserRepository userRepository;
@@ -33,9 +38,7 @@ public class AuthService {
             );
         }
 
-        // Validate email format
-
-// Validate email format
+        // Store emails in lowercase so login is not case-sensitive.
         String normalizedEmail = email.trim().toLowerCase();
 
         if (!normalizedEmail.matches(
