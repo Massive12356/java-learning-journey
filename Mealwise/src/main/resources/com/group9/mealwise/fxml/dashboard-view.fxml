@@ -39,7 +39,8 @@
             <VBox spacing="6" styleClass="sidebar-navigation">
                 <Label text="WORKSPACE" styleClass="navigation-heading"/>
 
-                <Button text="Overview"
+                <Button fx:id="overviewNavButton"
+                        text="Overview"
                         maxWidth="Infinity"
                         alignment="CENTER_LEFT"
                         styleClass="navigation-item, active">
@@ -57,9 +58,11 @@
                     </graphic>
                 </Button>
 
-                <Button text="Log a meal"
+                <Button fx:id="logMealNavButton"
+                        text="Log a meal"
                         maxWidth="Infinity"
                         alignment="CENTER_LEFT"
+                        onAction="#openLogMeal"
                         styleClass="navigation-item">
                     <graphic>
                         <Label text="&#xE710;" styleClass="nav-icon"/>
@@ -179,7 +182,10 @@
                                        styleClass="welcome-description"/>
                             </VBox>
 
-                            <Button text="Log a meal" styleClass="log-meal-button">
+                            <Button fx:id="logMealButton"
+                                    text="Log a meal"
+                                    onAction="#openLogMeal"
+                                    styleClass="log-meal-button">
                                 <graphic>
                                     <Label text="&#xE710;" styleClass="log-meal-icon"/>
                                 </graphic>

@@ -3,9 +3,7 @@ package com.group9.mealwise.controllers;
 import com.group9.mealwise.models.User;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -38,6 +36,12 @@ public class DashboardController {
 
     @FXML
     private Button signOutButton;
+
+    @FXML
+    private Button logMealNavButton;
+
+    @FXML
+    private Button logMealButton;
 
     @FXML
     private ImageView suggestionImageView;
@@ -145,16 +149,19 @@ public class DashboardController {
     private void handleSignOut() {
 
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/com/group9/mealwise/fxml/login-view.fxml"
-                    )
-            );
-
-            Parent root = loader.load();
             Stage stage = (Stage) signOutButton.getScene().getWindow();
-            switchScene(stage, root, "Mealwise - Your Smart Meal Planner");
+            SceneNavigator.openLogin(stage);
+        } catch (IOException exception) {
+            exception.printStackTrace();
+        }
+    }
 
+    @FXML
+    private void openLogMeal() {
+
+        try {
+            Stage stage = (Stage) signOutButton.getScene().getWindow();
+            SceneNavigator.openLogMeal(stage, currentUser);
         } catch (IOException exception) {
             exception.printStackTrace();
         }
@@ -186,20 +193,6 @@ public class DashboardController {
     }
 
     static void switchScene(Stage stage, Parent root, String title) {
-        boolean maximized = stage.isMaximized();
-        double width = stage.getScene() != null ? stage.getScene().getWidth() : 1280;
-        double height = stage.getScene() != null ? stage.getScene().getHeight() : 800;
-
-        if (width < 900) {
-            width = 1280;
-        }
-        if (height < 600) {
-            height = 800;
-        }
-
-        Scene scene = new Scene(root, width, height);
-        stage.setScene(scene);
-        stage.setTitle(title);
-        stage.setMaximized(maximized);
+        SceneNavigator.switchScene(stage, root, title);
     }
 }

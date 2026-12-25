@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.group9.mealwise.controllers.LogMealController"
+        prefWidth="1280"
+        prefHeight="800"
+        minWidth="0"
+        minHeight="0"
+        maxWidth="Infinity"
+        maxHeight="Infinity"
+        styleClass="dashboard-root"
+        stylesheets="@../css/dashboard.css, @../css/log-meal.css">
+
+    <left>
+        <VBox spacing="0" maxHeight="Infinity" styleClass="sidebar">
+            <HBox alignment="CENTER_LEFT" spacing="11" styleClass="sidebar-brand">
+                <StackPane styleClass="brand-icon-box">
+                    <SVGPath styleClass="brand-leaf"
+                             content="M12 3.2c.2 3.4-1.2 5.8-3.6 7.3 2.8.2 4.8 1.5 5.8 3.8-2.4-.2-4.3.7-5.6 2.6 2.3.1 4 .9 5.1 2.6-3.3.4-5.8-.6-7.4-3.1C4.8 13.8 5.2 10.6 7.4 8.2 8.8 6.6 10.4 5 12 3.2zm1.4 2.1c2.8 1.4 4.6 3.8 5.1 6.8-1.8-1.2-3.8-1.6-6-1.1 1.1-1.7 1.4-3.6.9-5.7z"/>
+                </StackPane>
+                <VBox spacing="1">
+                    <Label text="mealwise." styleClass="sidebar-logo"/>
+                    <Label text="STUDENT MEAL PLANNER" styleClass="sidebar-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="6" styleClass="sidebar-navigation">
+                <Label text="WORKSPACE" styleClass="navigation-heading"/>
+
+                <Button text="Overview" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        onAction="#openDashboard" styleClass="navigation-item">
+                    <graphic><Label text="&#xE80F;" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button text="Weekly planner" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        styleClass="navigation-item">
+                    <graphic><Label text="&#xE787;" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button text="Log a meal" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        styleClass="navigation-item, active">
+                    <graphic><Label text="&#xE710;" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button text="Weather suggestions" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        styleClass="navigation-item">
+                    <graphic><Label text="&#xE706;" styleClass="nav-icon"/></graphic>
+                </Button>
+                <Button text="Meal history" maxWidth="Infinity" alignment="CENTER_LEFT"
+                        styleClass="navigation-item">
+                    <graphic><Label text="&#xE81C;" styleClass="nav-icon"/></graphic>
+                </Button>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="12" styleClass="sidebar-bottom">
+                <VBox spacing="6" styleClass="sidebar-information">
+                    <Label text="&#xE8F1;" styleClass="information-icon"/>
+                    <Label text="Eat smart. Study well." styleClass="sidebar-information-title"/>
+                    <Label text="Plan simple, practical meals around your day and weather."
+                           wrapText="true" styleClass="sidebar-information-description"/>
+                </VBox>
+
+                <Button fx:id="signOutButton" text="Sign out" maxWidth="Infinity"
+                        alignment="CENTER_LEFT" onAction="#handleSignOut" styleClass="sign-out-button">
+                    <graphic><Label text="&#xE7E8;" styleClass="nav-icon"/></graphic>
+                </Button>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="student-account">
+                    <Label fx:id="studentAvatarLabel" text="SA" styleClass="student-avatar"/>
+                    <VBox spacing="1">
+                        <Label fx:id="studentNameLabel" text="Student Account" styleClass="student-name"/>
+                        <Label text="Personal workspace" styleClass="student-role"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane maxWidth="Infinity" maxHeight="Infinity" minWidth="0">
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="12" styleClass="dashboard-topbar">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Student workspace" styleClass="breadcrumb-muted"/>
+                        <Label text="›" styleClass="breadcrumb-separator"/>
+                        <Label text="Log a meal" styleClass="breadcrumb-active"/>
+                    </HBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="locationButton" text="Accra, Ghana" styleClass="location-button">
+                        <graphic><Label text="&#xE707;" styleClass="topbar-icon"/></graphic>
+                    </Button>
+                    <Button text="&#xE72C;" styleClass="refresh-button"/>
+                </HBox>
+            </top>
+
+            <center>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                            minWidth="0" styleClass="dashboard-scroll">
+                    <VBox spacing="18" maxWidth="Infinity" styleClass="dashboard-content">
+
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <VBox spacing="6" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                                <Label text="MEAL PLANNING" styleClass="section-eyebrow"/>
+                                <Label text="Log a meal." styleClass="welcome-heading"/>
+                                <Label text="Add a meal to your plan or record one you have already eaten."
+                                       wrapText="true" styleClass="welcome-description"/>
+                            </VBox>
+                            <Button text="Back to planner" onAction="#openDashboard" styleClass="back-button">
+                                <graphic><Label text="&#xE72B;" styleClass="back-icon"/></graphic>
+                            </Button>
+                        </HBox>
+
+                        <HBox spacing="16" alignment="TOP_LEFT" maxWidth="Infinity" styleClass="log-meal-layout">
+                            <VBox spacing="16" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="meal-form-card">
+                                <VBox spacing="4">
+                                    <Label text="Meal details" styleClass="form-card-title"/>
+                                    <Label text="Choose the date and meal type, then add what you're having."
+                                           styleClass="form-card-subtitle"/>
+                                </VBox>
+
+                                <GridPane hgap="14" vgap="8" maxWidth="Infinity">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                    </columnConstraints>
+
+                                    <VBox spacing="6" GridPane.columnIndex="0">
+                                        <Label text="Meal date" styleClass="field-label"/>
+                                        <DatePicker fx:id="mealDatePicker" maxWidth="Infinity" styleClass="form-date-picker"/>
+                                    </VBox>
+                                    <VBox spacing="6" GridPane.columnIndex="1">
+                                        <Label text="City" styleClass="field-label"/>
+                                        <TextField fx:id="cityField" text="Accra, Ghana" editable="false"
+                                                   styleClass="form-input"/>
+                                    </VBox>
+                                </GridPane>
+
+                                <VBox spacing="8">
+                                    <Label text="Meal type" styleClass="field-label"/>
+                                    <HBox spacing="10" maxWidth="Infinity">
+                                        <ToggleButton fx:id="breakfastTypeButton" text="Breakfast"
+                                                      maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                                      onAction="#selectBreakfast" styleClass="meal-type-option">
+                                            <graphic><Label text="&#xE706;" styleClass="meal-type-icon"/></graphic>
+                                        </ToggleButton>
+                                        <ToggleButton fx:id="lunchTypeButton" text="Lunch"
+                                                      maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                                      onAction="#selectLunch" styleClass="meal-type-option, selected">
+                                            <graphic><Label text="&#xE8FD;" styleClass="meal-type-icon"/></graphic>
+                                        </ToggleButton>
+                                        <ToggleButton fx:id="dinnerTypeButton" text="Dinner"
+                                                      maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                                      onAction="#selectDinner" styleClass="meal-type-option">
+                                            <graphic><Label text="&#xE708;" styleClass="meal-type-icon"/></graphic>
+                                        </ToggleButton>
+                                    </HBox>
+                                </VBox>
+
+                                <VBox spacing="6">
+                                    <Label text="Meal name" styleClass="field-label"/>
+                                    <TextField fx:id="mealNameField" promptText="e.g. Jollof rice and salad"
+                                               styleClass="form-input"/>
+                                </VBox>
+
+                                <GridPane hgap="14" vgap="8" maxWidth="Infinity">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                                    </columnConstraints>
+                                    <VBox spacing="6" GridPane.columnIndex="0">
+                                        <Label text="Time" styleClass="field-label"/>
+                                        <TextField fx:id="mealTimeField" text="12:30 PM" styleClass="form-input"/>
+                                    </VBox>
+                                    <VBox spacing="6" GridPane.columnIndex="1">
+                                        <Label text="Status" styleClass="field-label"/>
+                                        <ComboBox fx:id="statusComboBox" maxWidth="Infinity" styleClass="form-combo"/>
+                                    </VBox>
+                                </GridPane>
+
+                                <VBox spacing="6">
+                                    <Label text="Notes (optional)" styleClass="field-label"/>
+                                    <TextArea fx:id="notesArea" promptText="Ingredients or anything you want to remember..."
+                                              prefRowCount="3" wrapText="true" styleClass="form-textarea"/>
+                                </VBox>
+
+                                <Label fx:id="formMessageLabel" wrapText="true" styleClass="form-message"/>
+
+                                <Separator styleClass="form-separator"/>
+
+                                <HBox alignment="CENTER_RIGHT" spacing="10">
+                                    <Button text="Cancel" onAction="#handleCancel" styleClass="cancel-button"/>
+                                    <Button text="Save meal" onAction="#handleSaveMeal" styleClass="save-meal-button">
+                                        <graphic><Label text="&#xE73E;" styleClass="save-meal-icon"/></graphic>
+                                    </Button>
+                                </HBox>
+                            </VBox>
+
+                            <VBox spacing="14" minWidth="280" prefWidth="320" maxWidth="340" styleClass="weather-note-card">
+                                <HBox alignment="CENTER_LEFT">
+                                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                        <Label text="WEATHER NOTE" styleClass="weather-note-eyebrow"/>
+                                        <Label text="30°C · Sunny" styleClass="weather-note-title"/>
+                                        <Label text="Warm weather in Accra. A light lunch is a practical option today."
+                                               wrapText="true" styleClass="weather-note-copy"/>
+                                    </VBox>
+                                    <StackPane styleClass="weather-note-sun">
+                                        <Label text="&#xE706;" styleClass="sun-icon"/>
+                                    </StackPane>
+                                </HBox>
+
+                                <StackPane styleClass="weather-note-image">
+                                    <ImageView fx:id="weatherImageView" fitWidth="168" fitHeight="168"
+                                               preserveRatio="true" smooth="true">
+                                        <image>
+                                            <Image url="@../images/food/weather-suggestion.png"/>
+                                        </image>
+                                    </ImageView>
+                                </StackPane>
+
+                                <Label text="IDEAS FOR TODAY" styleClass="weather-note-eyebrow"/>
+
+                                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="idea-row">
+                                    <StackPane styleClass="idea-icon-box">
+                                        <Label text="&#xE8F1;" styleClass="idea-icon"/>
+                                    </StackPane>
+                                    <VBox spacing="2">
+                                        <Label text="Jollof rice &amp; fresh salad" styleClass="idea-title"/>
+                                        <Label text="Lunch · light meal idea" styleClass="idea-subtitle"/>
+                                    </VBox>
+                                </HBox>
+
+                                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="idea-row">
+                                    <StackPane styleClass="idea-icon-box">
+                                        <Label text="&#xE706;" styleClass="idea-icon"/>
+                                    </StackPane>
+                                    <VBox spacing="2">
+                                        <Label text="Fruit and yoghurt" styleClass="idea-title"/>
+                                        <Label text="Breakfast · refreshing option" styleClass="idea-subtitle"/>
+                                    </VBox>
+                                </HBox>
+
+                                <Button text="More meal ideas  ›" maxWidth="Infinity" styleClass="more-ideas-button"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="9" styleClass="dashboard-footer">
+                            <Label text="Illustrative data" styleClass="footer-text"/>
+                            <Label text="•" styleClass="footer-dot"/>
+                            <Label text="UI design preview" styleClass="footer-text"/>
+                            <Label text="•" styleClass="footer-dot"/>
+                            <Label text="BCS 403 / Group 9" styleClass="footer-text"/>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

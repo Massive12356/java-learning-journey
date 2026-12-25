@@ -1,0 +1,279 @@
+.back-button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DCE4D8;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-text-fill: #254B38;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-pref-height: 40;
+    -fx-padding: 0 14 0 12;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.back-button:hover {
+    -fx-background-color: #F3F6EF;
+}
+
+.back-icon,
+.meal-type-icon,
+.save-meal-icon,
+.idea-icon {
+    -fx-font-family: "Segoe MDL2 Assets";
+}
+
+.back-icon {
+    -fx-font-size: 12px;
+    -fx-text-fill: #254B38;
+}
+
+.log-meal-layout {
+    -fx-min-width: 0;
+}
+
+.meal-form-card,
+.weather-note-card {
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+}
+
+.meal-form-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E1E7DB;
+    -fx-padding: 22 22 18 22;
+}
+
+.form-card-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.form-card-subtitle,
+.field-label {
+    -fx-text-fill: #5F7264;
+}
+
+.form-card-subtitle {
+    -fx-font-size: 12px;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.form-input,
+.form-date-picker,
+.form-combo,
+.form-textarea {
+    -fx-background-color: #FBFBF8;
+    -fx-border-color: #DCE4D8;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-font-size: 13px;
+    -fx-font-family: "Segoe UI";
+    -fx-text-fill: #1C3027;
+    -fx-prompt-text-fill: #9AA89C;
+}
+
+.form-input,
+.form-date-picker,
+.form-combo {
+    -fx-pref-height: 42;
+    -fx-min-height: 42;
+}
+
+.form-input {
+    -fx-padding: 0 12 0 12;
+}
+
+.form-date-picker .text-field,
+.form-combo {
+    -fx-background-color: #FBFBF8;
+}
+
+.form-textarea {
+    -fx-padding: 10 12 10 12;
+    -fx-pref-height: 88;
+}
+
+.form-textarea .content {
+    -fx-background-color: #FBFBF8;
+}
+
+.meal-type-option {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DCE4D8;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-text-fill: #1C3027;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-pref-height: 48;
+    -fx-min-height: 48;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 10;
+    -fx-padding: 0 14 0 14;
+    -fx-cursor: hand;
+}
+
+.meal-type-icon {
+    -fx-font-size: 14px;
+    -fx-text-fill: #5F7264;
+}
+
+.meal-type-option:hover {
+    -fx-background-color: #F3F6EF;
+}
+
+.meal-type-option.selected,
+.meal-type-option:selected {
+    -fx-background-color: #E7F0DF;
+    -fx-border-color: #B7C9A8;
+    -fx-text-fill: #1F4A36;
+}
+
+.meal-type-option.selected .meal-type-icon,
+.meal-type-option:selected .meal-type-icon {
+    -fx-text-fill: #1F4A36;
+}
+
+.form-separator {
+    -fx-background-color: #E1E7DB;
+}
+
+.cancel-button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DCE4D8;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-text-fill: #254B38;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-pref-height: 40;
+    -fx-padding: 0 18 0 18;
+    -fx-cursor: hand;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #F3F6EF;
+}
+
+.save-meal-button {
+    -fx-background-color: #1F4A36;
+    -fx-background-radius: 12;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-pref-height: 40;
+    -fx-padding: 0 16 0 14;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.save-meal-button:hover {
+    -fx-background-color: #2B6148;
+}
+
+.save-meal-icon {
+    -fx-font-size: 12px;
+    -fx-text-fill: #FFFFFF;
+}
+
+.form-message {
+    -fx-font-size: 12px;
+}
+
+.form-message-error {
+    -fx-text-fill: #B83A35;
+}
+
+.form-message-success {
+    -fx-text-fill: #287A45;
+}
+
+.weather-note-card {
+    -fx-background-color: #E7F0DF;
+    -fx-padding: 18 18 16 18;
+}
+
+.weather-note-eyebrow {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5F7A58;
+}
+
+.weather-note-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.weather-note-copy {
+    -fx-font-size: 12px;
+    -fx-text-fill: #4F6756;
+}
+
+.weather-note-sun {
+    -fx-background-color: #FFF3D4;
+    -fx-background-radius: 50;
+    -fx-pref-width: 42;
+    -fx-pref-height: 42;
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+}
+
+.weather-note-image {
+    -fx-padding: 6 0 4 0;
+}
+
+.idea-row {
+    -fx-padding: 2 0 2 0;
+}
+
+.idea-icon-box {
+    -fx-background-color: #F4F8EE;
+    -fx-background-radius: 10;
+    -fx-pref-width: 34;
+    -fx-pref-height: 34;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+}
+
+.idea-icon {
+    -fx-font-size: 13px;
+    -fx-text-fill: #1F4A36;
+}
+
+.idea-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.idea-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: #5F7264;
+}
+
+.more-ideas-button {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-text-fill: #1F4A36;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-pref-height: 40;
+    -fx-cursor: hand;
+}
+
+.more-ideas-button:hover {
+    -fx-background-color: #F7FBF3;
+}
