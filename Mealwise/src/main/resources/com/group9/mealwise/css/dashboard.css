@@ -1,0 +1,671 @@
+/* =========================================
+   MEALWISE DASHBOARD
+========================================= */
+
+.dashboard-root {
+    -fx-background-color: #F6F4EC;
+    -fx-font-family: "Segoe UI";
+}
+
+.dashboard-root .button {
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.dashboard-root > .center {
+    -fx-min-width: 0;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent #E4E8DE transparent transparent;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 22 16 16 16;
+    -fx-pref-width: 236;
+    -fx-min-width: 236;
+    -fx-max-width: 236;
+}
+
+.sidebar-brand {
+    -fx-padding: 4 8 28 8;
+}
+
+.brand-icon-box {
+    -fx-background-color: #1F4A36;
+    -fx-background-radius: 12;
+    -fx-pref-width: 42;
+    -fx-pref-height: 42;
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-max-width: 42;
+    -fx-max-height: 42;
+}
+
+.brand-leaf {
+    -fx-fill: #E4EDB4;
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
+
+.sidebar-logo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.sidebar-subtitle {
+    -fx-font-size: 8px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8A978C;
+    -fx-letter-spacing: 0.6px;
+}
+
+.sidebar-navigation {
+    -fx-padding: 0 2 0 2;
+}
+
+.navigation-heading {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8A978C;
+    -fx-padding: 0 0 8 12;
+}
+
+.navigation-item,
+.sign-out-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-text-fill: #5B6F62;
+    -fx-font-size: 13px;
+    -fx-font-family: "Segoe UI";
+    -fx-alignment: CENTER_LEFT;
+    -fx-content-display: LEFT;
+    -fx-graphic-text-gap: 12;
+    -fx-pref-height: 42;
+    -fx-min-height: 42;
+    -fx-padding: 0 12 0 12;
+    -fx-cursor: hand;
+}
+
+.nav-icon,
+.topbar-icon,
+.information-icon,
+.stat-symbol,
+.sun-icon,
+.log-meal-icon,
+.meal-time-icon {
+    -fx-font-family: "Segoe MDL2 Assets";
+}
+
+.nav-icon {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6A7F70;
+}
+
+.navigation-item:hover {
+    -fx-background-color: #F3F6EF;
+    -fx-text-fill: #1F4A36;
+}
+
+.navigation-item:hover .nav-icon {
+    -fx-text-fill: #1F4A36;
+}
+
+.navigation-item.active {
+    -fx-background-color: #E7F0DF;
+    -fx-text-fill: #1F4A36;
+    -fx-font-weight: bold;
+}
+
+.navigation-item.active .nav-icon {
+    -fx-text-fill: #1F4A36;
+}
+
+.sidebar-bottom {
+    -fx-padding: 8 2 0 2;
+}
+
+.sidebar-information {
+    -fx-background-color: #F1F4EB;
+    -fx-background-radius: 14;
+    -fx-padding: 14 14 14 14;
+}
+
+.information-icon {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6B8C58;
+}
+
+.sidebar-information-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F4A36;
+}
+
+.sidebar-information-description {
+    -fx-font-size: 11px;
+    -fx-text-fill: #70836F;
+    -fx-line-spacing: 2px;
+}
+
+.sign-out-button {
+    -fx-pref-height: 36;
+    -fx-min-height: 36;
+}
+
+.sign-out-button:hover {
+    -fx-background-color: #F9EEEE;
+    -fx-text-fill: #B83A35;
+}
+
+.sign-out-button:hover .nav-icon {
+    -fx-text-fill: #B83A35;
+}
+
+.student-account {
+    -fx-border-color: #E4E8DE transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 12 6 2 6;
+}
+
+.student-avatar {
+    -fx-background-color: #E7EDE0;
+    -fx-background-radius: 10;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-pref-width: 32;
+    -fx-pref-height: 32;
+    -fx-alignment: CENTER;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #355B43;
+}
+
+.student-name {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.student-role {
+    -fx-font-size: 10px;
+    -fx-text-fill: #8A978C;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.dashboard-topbar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E4E8DE transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 24 0 28;
+    -fx-pref-height: 68;
+    -fx-min-height: 68;
+}
+
+.breadcrumb-muted {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8A978C;
+}
+
+.breadcrumb-separator {
+    -fx-font-size: 16px;
+    -fx-text-fill: #91A092;
+    -fx-padding: 0 4 0 4;
+}
+
+.breadcrumb-active {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.location-button,
+.refresh-button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DCE4D8;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-text-fill: #254B38;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-pref-height: 40;
+    -fx-min-height: 40;
+    -fx-cursor: hand;
+}
+
+.location-button {
+    -fx-padding: 0 14 0 12;
+    -fx-graphic-text-gap: 8;
+    -fx-content-display: LEFT;
+}
+
+.topbar-icon {
+    -fx-font-size: 13px;
+    -fx-text-fill: #254B38;
+}
+
+.refresh-button {
+    -fx-pref-width: 40;
+    -fx-min-width: 40;
+    -fx-font-family: "Segoe MDL2 Assets";
+    -fx-font-size: 14px;
+    -fx-padding: 0;
+}
+
+.location-button:hover,
+.refresh-button:hover {
+    -fx-background-color: #F3F6EF;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.dashboard-scroll {
+    -fx-background-color: #F6F4EC;
+    -fx-background: #F6F4EC;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-fit-to-width: true;
+    -fx-min-width: 0;
+}
+
+.dashboard-scroll > .viewport {
+    -fx-background-color: #F6F4EC;
+}
+
+.dashboard-content {
+    -fx-padding: 18 24 14 24;
+    -fx-background-color: #F6F4EC;
+}
+
+.welcome-section {
+    -fx-padding: 2 0 2 0;
+}
+
+.section-eyebrow {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8A978C;
+}
+
+.welcome-heading {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.welcome-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #718275;
+}
+
+.log-meal-button {
+    -fx-background-color: #1F4A36;
+    -fx-background-radius: 12;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-pref-height: 42;
+    -fx-min-height: 42;
+    -fx-padding: 0 16 0 14;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.log-meal-icon {
+    -fx-font-size: 12px;
+    -fx-text-fill: #FFFFFF;
+}
+
+.log-meal-button:hover {
+    -fx-background-color: #2B6148;
+}
+
+/* =========================================
+   WEATHER FEATURE ROW
+========================================= */
+
+.weather-feature-row {
+    -fx-min-width: 0;
+}
+
+.suggestion-card {
+    -fx-background-color: #1F4A36;
+    -fx-background-radius: 18;
+    -fx-padding: 18 16 16 22;
+    -fx-min-height: 208;
+}
+
+.suggestion-eyebrow {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #DCE8A8;
+}
+
+.suggestion-heading {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+    -fx-line-spacing: 2px;
+}
+
+.suggestion-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #D7E3D8;
+    -fx-line-spacing: 3px;
+}
+
+.suggestion-button {
+    -fx-background-color: #E2ECA8;
+    -fx-background-radius: 10;
+    -fx-text-fill: #1F4A36;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-pref-height: 34;
+    -fx-padding: 0 16 0 16;
+    -fx-cursor: hand;
+    -fx-max-width: 160;
+}
+
+.suggestion-button:hover {
+    -fx-background-color: #EDF4C6;
+}
+
+.suggestion-image-area {
+    -fx-min-width: 150;
+    -fx-pref-width: 176;
+    -fx-max-width: 190;
+}
+
+.food-image {
+    -fx-min-width: 0;
+    -fx-min-height: 0;
+}
+
+.weather-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E1E7DB;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+    -fx-padding: 16 18 16 18;
+    -fx-min-height: 208;
+}
+
+.weather-eyebrow {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8A978C;
+}
+
+.sample-badge {
+    -fx-background-color: #EAF1E3;
+    -fx-background-radius: 20;
+    -fx-padding: 5 10 5 10;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #466B4D;
+}
+
+.temperature-label {
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.weather-condition {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5D7562;
+}
+
+.sun-icon-circle {
+    -fx-background-color: #FFF3D4;
+    -fx-background-radius: 50;
+    -fx-pref-width: 72;
+    -fx-pref-height: 72;
+    -fx-min-width: 72;
+    -fx-min-height: 72;
+}
+
+.sun-icon {
+    -fx-font-size: 28px;
+    -fx-text-fill: #E7A32C;
+}
+
+.weather-separator {
+    -fx-background-color: #E1E7DB;
+}
+
+.weather-detail-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #718275;
+}
+
+.weather-detail-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.statistics-grid,
+.meal-grid {
+    -fx-min-width: 0;
+}
+
+.stat-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E1E7DB;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 14 16 14 16;
+    -fx-min-height: 78;
+}
+
+.stat-icon {
+    -fx-background-radius: 12;
+    -fx-pref-width: 44;
+    -fx-pref-height: 44;
+    -fx-min-width: 44;
+    -fx-min-height: 44;
+}
+
+.green-icon {
+    -fx-background-color: #EDF3E8;
+}
+
+.orange-icon {
+    -fx-background-color: #FBF0DE;
+}
+
+.blue-icon {
+    -fx-background-color: #E9EEF8;
+}
+
+.stat-symbol {
+    -fx-font-size: 16px;
+    -fx-text-fill: #28573F;
+}
+
+.orange-icon .stat-symbol {
+    -fx-text-fill: #C47A2C;
+}
+
+.blue-icon .stat-symbol {
+    -fx-text-fill: #4C6A9A;
+}
+
+.stat-number {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.stat-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #718275;
+}
+
+/* =========================================
+   MEAL PLAN
+========================================= */
+
+.meal-section-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.meal-section-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #718275;
+}
+
+.weekly-plan-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1F4A36;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI";
+    -fx-cursor: hand;
+}
+
+.weekly-plan-link:hover {
+    -fx-text-fill: #668A51;
+}
+
+.meal-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E1E7DB;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 12 12 12 12;
+    -fx-min-height: 214;
+}
+
+.meal-image {
+    -fx-background-radius: 12;
+    -fx-pref-height: 104;
+    -fx-min-height: 104;
+    -fx-max-height: 104;
+}
+
+.breakfast-background {
+    -fx-background-color: #F6EBD8;
+}
+
+.lunch-background {
+    -fx-background-color: #E8F0DE;
+}
+
+.dinner-background {
+    -fx-background-color: #F6E6D8;
+}
+
+.meal-type-badge {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 20;
+    -fx-padding: 5 10 5 10;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #41644A;
+    -fx-translate-x: 10;
+    -fx-translate-y: 10;
+}
+
+.meal-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1C3027;
+}
+
+.meal-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #718275;
+}
+
+.meal-separator {
+    -fx-background-color: #E1E7DB;
+}
+
+.meal-time-icon {
+    -fx-font-size: 11px;
+    -fx-text-fill: #8A978C;
+    -fx-padding: 0 6 0 0;
+}
+
+.meal-time {
+    -fx-font-size: 12px;
+    -fx-text-fill: #718275;
+}
+
+.meal-status {
+    -fx-background-radius: 20;
+    -fx-padding: 5 10 5 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.logged-status {
+    -fx-background-color: #EAF1E3;
+    -fx-text-fill: #426C4D;
+}
+
+.planned-status {
+    -fx-background-color: #FBEDDA;
+    -fx-text-fill: #B66C27;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.dashboard-footer {
+    -fx-padding: 2 2 4 2;
+}
+
+.footer-text,
+.footer-dot {
+    -fx-font-size: 11px;
+    -fx-text-fill: #91A092;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.dashboard-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+
+.dashboard-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #D3DCCF;
+    -fx-background-radius: 10;
+}
+
+.dashboard-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.dashboard-scroll .scroll-bar .increment-button,
+.dashboard-scroll .scroll-bar .decrement-button {
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
+}

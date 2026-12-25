@@ -4,6 +4,7 @@ module com.group9.mealwise {
     // JavaFX
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.graphics;
 
     // Database connectivity
     requires java.sql;

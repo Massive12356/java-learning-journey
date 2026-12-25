@@ -16,7 +16,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
+import com.group9.mealwise.controllers.DashboardController;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Optional;
@@ -214,6 +214,7 @@ public class LoginController {
     // DASHBOARD NAVIGATION
     // =========================================
 
+
     private void openDashboard(User user) {
 
         try {
@@ -226,15 +227,19 @@ public class LoginController {
 
             Parent root = loader.load();
 
-            Scene scene = new Scene(root);
+            // Pass the authenticated student to the dashboard
+            DashboardController dashboardController = loader.getController();
+            dashboardController.setUser(user);
 
             Stage stage = (Stage) loginButton
                     .getScene()
                     .getWindow();
 
-            stage.setScene(scene);
-            stage.setTitle("Mealwise | Dashboard");
-            stage.centerOnScreen();
+            DashboardController.switchScene(
+                    stage,
+                    root,
+                    "Mealwise | Dashboard"
+            );
 
         } catch (IOException exception) {
 
@@ -246,6 +251,7 @@ public class LoginController {
             );
         }
     }
+
 
     // =========================================
     // REGISTRATION NAVIGATION

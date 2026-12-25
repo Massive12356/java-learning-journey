@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/21"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.group9.mealwise.controllers.DashboardController"
+        prefWidth="1280"
+        prefHeight="800"
+        minWidth="0"
+        minHeight="0"
+        maxWidth="Infinity"
+        maxHeight="Infinity"
+        styleClass="dashboard-root"
+        stylesheets="@../css/dashboard.css">
+
+    <left>
+        <VBox spacing="0"
+              maxHeight="Infinity"
+              styleClass="sidebar">
+
+            <HBox alignment="CENTER_LEFT" spacing="11" styleClass="sidebar-brand">
+                <StackPane styleClass="brand-icon-box">
+                    <SVGPath styleClass="brand-leaf"
+                             content="M12 3.2c.2 3.4-1.2 5.8-3.6 7.3 2.8.2 4.8 1.5 5.8 3.8-2.4-.2-4.3.7-5.6 2.6 2.3.1 4 .9 5.1 2.6-3.3.4-5.8-.6-7.4-3.1C4.8 13.8 5.2 10.6 7.4 8.2 8.8 6.6 10.4 5 12 3.2zm1.4 2.1c2.8 1.4 4.6 3.8 5.1 6.8-1.8-1.2-3.8-1.6-6-1.1 1.1-1.7 1.4-3.6.9-5.7z"/>
+                </StackPane>
+
+                <VBox spacing="1">
+                    <Label text="mealwise." styleClass="sidebar-logo"/>
+                    <Label text="STUDENT MEAL PLANNER" styleClass="sidebar-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="6" styleClass="sidebar-navigation">
+                <Label text="WORKSPACE" styleClass="navigation-heading"/>
+
+                <Button text="Overview"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        styleClass="navigation-item, active">
+                    <graphic>
+                        <Label text="&#xE80F;" styleClass="nav-icon"/>
+                    </graphic>
+                </Button>
+
+                <Button text="Weekly planner"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        styleClass="navigation-item">
+                    <graphic>
+                        <Label text="&#xE787;" styleClass="nav-icon"/>
+                    </graphic>
+                </Button>
+
+                <Button text="Log a meal"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        styleClass="navigation-item">
+                    <graphic>
+                        <Label text="&#xE710;" styleClass="nav-icon"/>
+                    </graphic>
+                </Button>
+
+                <Button text="Weather suggestions"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        styleClass="navigation-item">
+                    <graphic>
+                        <Label text="&#xE706;" styleClass="nav-icon"/>
+                    </graphic>
+                </Button>
+
+                <Button text="Meal history"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        styleClass="navigation-item">
+                    <graphic>
+                        <Label text="&#xE81C;" styleClass="nav-icon"/>
+                    </graphic>
+                </Button>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="12" styleClass="sidebar-bottom">
+                <VBox spacing="6" styleClass="sidebar-information">
+                    <Label text="&#xE8F1;" styleClass="information-icon"/>
+                    <Label text="Eat smart. Study well." styleClass="sidebar-information-title"/>
+                    <Label text="Plan simple, practical meals around your day and weather."
+                           wrapText="true"
+                           styleClass="sidebar-information-description"/>
+                </VBox>
+
+                <Button fx:id="signOutButton"
+                        text="Sign out"
+                        maxWidth="Infinity"
+                        alignment="CENTER_LEFT"
+                        onAction="#handleSignOut"
+                        styleClass="sign-out-button">
+                    <graphic>
+                        <Label text="&#xE7E8;" styleClass="nav-icon"/>
+                    </graphic>
+                </Button>
+
+                <HBox spacing="10"
+                      alignment="CENTER_LEFT"
+                      styleClass="student-account">
+                    <Label fx:id="studentAvatarLabel"
+                           text="SA"
+                           styleClass="student-avatar"/>
+                    <VBox spacing="1">
+                        <Label fx:id="studentNameLabel"
+                               text="Student Account"
+                               styleClass="student-name"/>
+                        <Label text="Personal workspace" styleClass="student-role"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane maxWidth="Infinity" maxHeight="Infinity" minWidth="0">
+
+            <top>
+                <HBox alignment="CENTER_LEFT"
+                      spacing="12"
+                      styleClass="dashboard-topbar">
+
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Student workspace" styleClass="breadcrumb-muted"/>
+                        <Label text="›" styleClass="breadcrumb-separator"/>
+                        <Label text="Overview" styleClass="breadcrumb-active"/>
+                    </HBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Button fx:id="locationButton"
+                            text="Accra, Ghana"
+                            styleClass="location-button">
+                        <graphic>
+                            <Label text="&#xE707;" styleClass="topbar-icon"/>
+                        </graphic>
+                    </Button>
+
+                    <Button text="&#xE72C;" styleClass="refresh-button"/>
+                </HBox>
+            </top>
+
+            <center>
+                <ScrollPane fitToWidth="true"
+                            hbarPolicy="NEVER"
+                            vbarPolicy="AS_NEEDED"
+                            minWidth="0"
+                            styleClass="dashboard-scroll">
+
+                    <VBox spacing="18"
+                          maxWidth="Infinity"
+                          styleClass="dashboard-content">
+
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="16"
+                              styleClass="welcome-section">
+
+                            <VBox spacing="6" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                                <Label fx:id="dashboardDateLabel"
+                                       text="WEDNESDAY, 23 DECEMBER 2026"
+                                       styleClass="section-eyebrow"/>
+                                <Label fx:id="welcomeHeadingLabel"
+                                       text="Good morning, student."
+                                       styleClass="welcome-heading"/>
+                                <Label text="A little planning makes a better day. Here's what's on your plate."
+                                       wrapText="true"
+                                       styleClass="welcome-description"/>
+                            </VBox>
+
+                            <Button text="Log a meal" styleClass="log-meal-button">
+                                <graphic>
+                                    <Label text="&#xE710;" styleClass="log-meal-icon"/>
+                                </graphic>
+                            </Button>
+                        </HBox>
+
+                        <HBox spacing="16"
+                              alignment="CENTER"
+                              maxWidth="Infinity"
+                              styleClass="weather-feature-row">
+
+                            <HBox spacing="12"
+                                  alignment="CENTER_LEFT"
+                                  HBox.hgrow="ALWAYS"
+                                  maxWidth="Infinity"
+                                  minWidth="0"
+                                  styleClass="suggestion-card">
+
+                                <VBox spacing="10"
+                                      HBox.hgrow="ALWAYS"
+                                      maxWidth="Infinity"
+                                      minWidth="0"
+                                      styleClass="suggestion-content">
+
+                                    <Label text="WEATHER-BASED SUGGESTION" styleClass="suggestion-eyebrow"/>
+                                    <Label text="Warm day.&#10;Keep lunch light."
+                                           wrapText="true"
+                                           styleClass="suggestion-heading"/>
+                                    <Label text="It's sunny in Accra today. Try a fresh, simple meal and keep water close between lectures."
+                                           wrapText="true"
+                                           styleClass="suggestion-description"/>
+                                    <Button text="View meal ideas  ›" styleClass="suggestion-button"/>
+                                </VBox>
+
+                                <StackPane styleClass="suggestion-image-area" minWidth="0">
+                                    <ImageView fx:id="suggestionImageView"
+                                               fitWidth="188"
+                                               fitHeight="188"
+                                               preserveRatio="true"
+                                               smooth="true"
+                                               styleClass="food-image">
+                                        <image>
+                                            <Image url="@../images/food/weather-suggestion.png"/>
+                                        </image>
+                                    </ImageView>
+                                </StackPane>
+                            </HBox>
+
+                            <VBox spacing="14"
+                                  minWidth="280"
+                                  prefWidth="340"
+                                  maxWidth="380"
+                                  styleClass="weather-card">
+
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="TODAY'S WEATHER" styleClass="weather-eyebrow"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="Sample forecast" styleClass="sample-badge"/>
+                                </HBox>
+
+                                <HBox alignment="CENTER_LEFT">
+                                    <VBox spacing="4">
+                                        <Label text="30°C" styleClass="temperature-label"/>
+                                        <Label text="Sunny  ·  Accra" styleClass="weather-condition"/>
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <StackPane styleClass="sun-icon-circle">
+                                        <Label text="&#xE706;" styleClass="sun-icon"/>
+                                    </StackPane>
+                                </HBox>
+
+                                <Separator styleClass="weather-separator"/>
+
+                                <GridPane hgap="12" maxWidth="Infinity">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                                        <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS"/>
+                                        <ColumnConstraints percentWidth="33.34" hgrow="ALWAYS"/>
+                                    </columnConstraints>
+
+                                    <VBox spacing="3" GridPane.columnIndex="0">
+                                        <Label text="Feels like" styleClass="weather-detail-label"/>
+                                        <Label text="32°C" styleClass="weather-detail-value"/>
+                                    </VBox>
+                                    <VBox spacing="3" GridPane.columnIndex="1">
+                                        <Label text="Humidity" styleClass="weather-detail-label"/>
+                                        <Label text="68%" styleClass="weather-detail-value"/>
+                                    </VBox>
+                                    <VBox spacing="3" GridPane.columnIndex="2">
+                                        <Label text="Wind" styleClass="weather-detail-label"/>
+                                        <Label text="11 km/h" styleClass="weather-detail-value"/>
+                                    </VBox>
+                                </GridPane>
+                            </VBox>
+                        </HBox>
+
+                        <GridPane hgap="14" maxWidth="Infinity" styleClass="statistics-grid">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" fillWidth="true"/>
+                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" fillWidth="true"/>
+                                <ColumnConstraints percentWidth="33.34" hgrow="ALWAYS" fillWidth="true"/>
+                            </columnConstraints>
+
+                            <HBox alignment="CENTER_LEFT"
+                                  spacing="13"
+                                  maxWidth="Infinity"
+                                  styleClass="stat-card"
+                                  GridPane.columnIndex="0"
+                                  GridPane.hgrow="ALWAYS">
+                                <StackPane styleClass="stat-icon, green-icon">
+                                    <Label text="&#xE787;" styleClass="stat-symbol"/>
+                                </StackPane>
+                                <VBox spacing="2">
+                                    <Label text="12 / 21" styleClass="stat-number"/>
+                                    <Label text="Meals planned this week" styleClass="stat-description"/>
+                                </VBox>
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT"
+                                  spacing="13"
+                                  maxWidth="Infinity"
+                                  styleClass="stat-card"
+                                  GridPane.columnIndex="1"
+                                  GridPane.hgrow="ALWAYS">
+                                <StackPane styleClass="stat-icon, orange-icon">
+                                    <Label text="&#xE8FD;" styleClass="stat-symbol"/>
+                                </StackPane>
+                                <VBox spacing="2">
+                                    <Label text="1 / 3" styleClass="stat-number"/>
+                                    <Label text="Meals logged today" styleClass="stat-description"/>
+                                </VBox>
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT"
+                                  spacing="13"
+                                  maxWidth="Infinity"
+                                  styleClass="stat-card"
+                                  GridPane.columnIndex="2"
+                                  GridPane.hgrow="ALWAYS">
+                                <StackPane styleClass="stat-icon, blue-icon">
+                                    <Label text="&#xE81C;" styleClass="stat-symbol"/>
+                                </StackPane>
+                                <VBox spacing="2">
+                                    <Label text="8" styleClass="stat-number"/>
+                                    <Label text="Total meals logged" styleClass="stat-description"/>
+                                </VBox>
+                            </HBox>
+                        </GridPane>
+
+                        <HBox alignment="CENTER_LEFT" styleClass="meal-plan-heading">
+                            <VBox spacing="4">
+                                <Label text="Today's meal plan" styleClass="meal-section-title"/>
+                                <Label text="Breakfast, lunch and dinner at a glance."
+                                       styleClass="meal-section-description"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="View weekly plan  ›" styleClass="weekly-plan-link"/>
+                        </HBox>
+
+                        <GridPane hgap="14" maxWidth="Infinity" styleClass="meal-grid">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" fillWidth="true"/>
+                                <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" fillWidth="true"/>
+                                <ColumnConstraints percentWidth="33.34" hgrow="ALWAYS" fillWidth="true"/>
+                            </columnConstraints>
+
+                            <VBox spacing="10"
+                                  maxWidth="Infinity"
+                                  styleClass="meal-card"
+                                  GridPane.columnIndex="0"
+                                  GridPane.hgrow="ALWAYS">
+                                <StackPane styleClass="meal-image, breakfast-background">
+                                    <ImageView fx:id="breakfastImageView"
+                                               fitWidth="96"
+                                               fitHeight="96"
+                                               preserveRatio="true"
+                                               smooth="true"
+                                               styleClass="food-image">
+                                        <image>
+                                            <Image url="@../images/food/breakfast.png"/>
+                                        </image>
+                                    </ImageView>
+                                    <Label text="Breakfast"
+                                           styleClass="meal-type-badge"
+                                           StackPane.alignment="TOP_LEFT"/>
+                                </StackPane>
+                                <Label text="Oats, banana &amp; groundnuts" styleClass="meal-name"/>
+                                <Label text="Quick start before morning lectures."
+                                       wrapText="true"
+                                       styleClass="meal-description"/>
+                                <Region VBox.vgrow="ALWAYS"/>
+                                <Separator styleClass="meal-separator"/>
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="&#xE823;" styleClass="meal-time-icon"/>
+                                    <Label text="7:30 AM" styleClass="meal-time"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="Logged" styleClass="meal-status, logged-status"/>
+                                </HBox>
+                            </VBox>
+
+                            <VBox spacing="10"
+                                  maxWidth="Infinity"
+                                  styleClass="meal-card"
+                                  GridPane.columnIndex="1"
+                                  GridPane.hgrow="ALWAYS">
+                                <StackPane styleClass="meal-image, lunch-background">
+                                    <ImageView fx:id="lunchImageView"
+                                               fitWidth="96"
+                                               fitHeight="96"
+                                               preserveRatio="true"
+                                               smooth="true"
+                                               styleClass="food-image">
+                                        <image>
+                                            <Image url="@../images/food/lunch.png"/>
+                                        </image>
+                                    </ImageView>
+                                    <Label text="Lunch"
+                                           styleClass="meal-type-badge"
+                                           StackPane.alignment="TOP_LEFT"/>
+                                </StackPane>
+                                <Label text="Jollof rice &amp; salad" styleClass="meal-name"/>
+                                <Label text="A light, balanced lunch for a warm day."
+                                       wrapText="true"
+                                       styleClass="meal-description"/>
+                                <Region VBox.vgrow="ALWAYS"/>
+                                <Separator styleClass="meal-separator"/>
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="&#xE823;" styleClass="meal-time-icon"/>
+                                    <Label text="12:30 PM" styleClass="meal-time"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="Planned" styleClass="meal-status, planned-status"/>
+                                </HBox>
+                            </VBox>
+
+                            <VBox spacing="10"
+                                  maxWidth="Infinity"
+                                  styleClass="meal-card"
+                                  GridPane.columnIndex="2"
+                                  GridPane.hgrow="ALWAYS">
+                                <StackPane styleClass="meal-image, dinner-background">
+                                    <ImageView fx:id="dinnerImageView"
+                                               fitWidth="96"
+                                               fitHeight="96"
+                                               preserveRatio="true"
+                                               smooth="true"
+                                               styleClass="food-image">
+                                        <image>
+                                            <Image url="@../images/food/dinner.png"/>
+                                        </image>
+                                    </ImageView>
+                                    <Label text="Dinner"
+                                           styleClass="meal-type-badge"
+                                           StackPane.alignment="TOP_LEFT"/>
+                                </StackPane>
+                                <Label text="Chicken &amp; vegetable soup" styleClass="meal-name"/>
+                                <Label text="A comforting meal after classes."
+                                       wrapText="true"
+                                       styleClass="meal-description"/>
+                                <Region VBox.vgrow="ALWAYS"/>
+                                <Separator styleClass="meal-separator"/>
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="&#xE823;" styleClass="meal-time-icon"/>
+                                    <Label text="6:30 PM" styleClass="meal-time"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label text="Planned" styleClass="meal-status, planned-status"/>
+                                </HBox>
+                            </VBox>
+                        </GridPane>
+
+                        <HBox alignment="CENTER_LEFT" spacing="9" styleClass="dashboard-footer">
+                            <Label text="Illustrative data" styleClass="footer-text"/>
+                            <Label text="•" styleClass="footer-dot"/>
+                            <Label text="UI design preview" styleClass="footer-text"/>
+                            <Label text="•" styleClass="footer-dot"/>
+                            <Label text="BCS 403 / Group 9" styleClass="footer-text"/>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>
